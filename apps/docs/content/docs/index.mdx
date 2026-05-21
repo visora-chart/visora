@@ -1,0 +1,38 @@
+---
+title: Overview
+description: Visora chart ecosystem overview
+---
+
+# Visora Chart Ecosystem
+
+Visora is a modular chart system built around a pure core engine and a composable React API.
+
+## Package Architecture
+
+- @visora/core: pure math, scales, layouts, geometry and tooltip positioning
+- @visora/react: declarative components and composable primitives
+- @visora/themes and @visora/tokens: semantic design system and CSS variable bridge
+- @visora/animations: reusable motion presets
+- @visora/hooks and @visora/utils: shared foundation modules
+
+## API Style
+
+High-level components cover common use cases while keeping extension points open.
+
+| Component               | Purpose                      |
+| ----------------------- | ---------------------------- |
+| LineChart               | Time series and trends       |
+| BarChart                | Categorical comparisons      |
+| PieChart and DonutChart | Proportion and composition   |
+| ScatterPlot             | Correlation and distribution |
+| MixedChart              | Overlayed chart strategies   |
+
+## Theming System
+
+Visora includes a full design token system with light/dark mode, CSS variable generation, and React theme context. See the [Theme](/docs/theme) section for token reference, customization guides, and integration instructions.
+
+## Next Steps
+
+- Open the [charts](/docs/charts) section to see code examples.
+- Visit the [theme](/docs/theme) section for customization and theming.
+- Use @visora/react for production chart rendering.

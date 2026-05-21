@@ -1,0 +1,29 @@
+---
+title: Charts/Bar
+---
+
+import { Meta, Story, ArgsTable, Canvas } from "@storybook/blocks";
+import { Chart } from "../components/Chart";
+
+<Meta title="Charts/Bar" component={Chart.Bar} />
+
+# Bar Chart
+
+A standard vertical bar chart for categorical data.
+
+<Canvas>
+  <Story name="Default">
+    <Chart.Root
+      data={[
+        { x: "A", y: 2 },
+        { x: "B", y: 4 },
+      ]}
+      xKey="x"
+      yKey="y"
+    >
+      <Chart.Bar xKey="x" yKey="y" />
+    </Chart.Root>
+  </Story>
+</Canvas>
+
+<ArgsTable of={Chart.Bar} />

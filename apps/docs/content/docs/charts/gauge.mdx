@@ -1,0 +1,43 @@
+---
+title: Gauge
+description: Dial-like chart for single KPI style visualization.
+---
+
+## Preview
+
+<ChartPreview kind="gauge" />
+
+## Props
+
+<ChartPropsTable kind="gauge" />
+
+## Usage
+
+```tsx
+<GaugeChart
+  data={[
+    { label: "Search", value: 31, color: "#0f766e" },
+    { label: "Payments", value: 24, color: "#2563eb" },
+    { label: "Commerce", value: 19, color: "#d97706" },
+  ]}
+  ariaLabel="Gauge chart example"
+/>
+```
+
+## Customize Colors
+
+```tsx
+<GaugeChart
+  data={[
+    { label: "Used", value: 68, color: "#0f766e" },
+    { label: "Remaining", value: 32, color: "#dbe4e6" },
+  ]}
+  gaugeOptions={{
+    colors: ["#0f766e", "#2563eb"],
+    trackColor: "#e5edf0",
+    thickness: 20,
+    showNeedle: true,
+    valueFormatter: (ratio) => `${Math.round(ratio * 100)}%`,
+  }}
+/>
+```

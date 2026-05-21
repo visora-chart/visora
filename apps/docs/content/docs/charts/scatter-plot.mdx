@@ -1,0 +1,27 @@
+---
+title: Scatter Plot
+description: Point-based chart for clusters and outlier detection.
+---
+
+## Preview
+
+<ChartPreview kind="scatter-plot" />
+
+## Props
+
+<ChartPropsTable kind="scatter-plot" />
+
+## Usage
+
+```tsx
+<ScatterPlot
+  data={[
+    { x: 1, y: 23 },
+    { x: 2, y: 34 },
+    { x: 3, y: 29 },
+  ]}
+  xKey="x"
+  yKey="y"
+  ariaLabel="Scatter Plot chart example"
+/>
+```

@@ -1,0 +1,75 @@
+---
+title: Theming
+description: Design token system and theme customization
+---
+
+Visora uses a **design token system** with semantic color scales, typography, spacing, radii, and motion presets. Every chart inherits its look from the active theme — no per-chart style config needed.
+
+## Architecture
+
+```
+@visora/tokens    →  Raw token values (colors, spacing, typography, etc.)
+@visora/themes    →  Theme creation, mode merging, CSS var generation
+@visora/react     →  ThemeProvider, useTheme hook, chart theme prop
+```
+
+## Quick Start
+
+Wrap your app with `<ThemeProvider>` for automatic dark mode detection and toggling:
+
+```tsx
+import { ThemeProvider } from "@visora/react";
+
+export default function Root({ children }) {
+  return (
+    <ThemeProvider defaultMode="system">
+      {children}
+    </ThemeProvider>
+  );
+}
+```
+
+Charts will automatically read from the active theme. No extra wiring needed.
+
+## Toggle Dark Mode
+
+```tsx
+import { useTheme } from "@visora/react";
+
+function ThemeToggle() {
+  const { mode, setMode, resolvedTheme } = useTheme();
+
+  return (
+    <button onClick={() =>
+      setMode(resolvedTheme.mode === "dark" ? "light" : "dark")
+    }>
+      {resolvedTheme.mode === "dark" ? "☀️" : "🌙"}
+    </button>
+  );
+}
+```
+
+## Per-Chart Theme Override
+
+Pass a custom `theme` prop to any high-level chart:
+
+```tsx
+import { createTheme } from "@visora/themes";
+import { LineChart } from "@visora/react";
+
+const myTheme = createTheme("light", {
+  colors: {
+    accent: "#6366f1",
+    background: "#fefefe",
+  },
+});
+
+<LineChart data={data} xKey="x" yKey="y" theme={myTheme} />
+```
+
+## ThemeProvider API
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `defaultMode` | `"light" \| "dark" \| "system"` | `"system"` | Initial mode |
+| `storageKey` | `string` | `"visora-mode"` | localStorage key to persist preference |

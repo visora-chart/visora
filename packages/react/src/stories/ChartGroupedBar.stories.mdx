@@ -1,0 +1,29 @@
+---
+title: Charts/GroupedBar
+---
+
+import { Meta, Story, ArgsTable, Canvas } from "@storybook/blocks";
+import { Chart } from "../components/Chart";
+
+<Meta title="Charts/GroupedBar" component={Chart.GroupedBar} />
+
+# Grouped Bar Chart
+
+A grouped bar chart for comparing multiple series side by side.
+
+<Canvas>
+  <Story name="Default">
+    <Chart.Root
+      data={[
+        { x: "A", y: 2, y2: 3 },
+        { x: "B", y: 4, y2: 5 },
+      ]}
+      xKey="x"
+      yKey="y"
+    >
+      <Chart.GroupedBar />
+    </Chart.Root>
+  </Story>
+</Canvas>
+
+<ArgsTable of={Chart.GroupedBar} />

@@ -1,0 +1,29 @@
+---
+title: Charts/Line
+---
+
+import { Meta, Story, ArgsTable, Canvas } from "@storybook/blocks";
+import { Chart } from "../components/Chart";
+
+<Meta title="Charts/Line" component={Chart.Line} />
+
+# Line Chart
+
+A basic line chart for time series or continuous data.
+
+<Canvas>
+  <Story name="Default">
+    <Chart.Root
+      data={[
+        { x: 1, y: 2 },
+        { x: 2, y: 4 },
+      ]}
+      xKey="x"
+      yKey="y"
+    >
+      <Chart.Line xKey="x" yKey="y" />
+    </Chart.Root>
+  </Story>
+</Canvas>
+
+<ArgsTable of={Chart.Line} />

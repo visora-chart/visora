@@ -1,0 +1,121 @@
+---
+title: Integration
+description: Integrate Visora themes into your project
+---
+
+## Static CSS (Quick Start)
+
+The fastest way to get Visora themed is to paste the generated CSS into your `globals.css`:
+
+```css
+@import "tailwindcss";
+
+/* Visora light tokens */
+.visora-light, :root {
+  --visora-bg: #f7f8f4;
+  --visora-fg: #1f2d2f;
+  --visora-accent: #0f766e;
+  /* ... all variables */
+}
+
+/* Visora dark tokens */
+.visora-dark {
+  --visora-bg: #101918;
+  --visora-fg: #e6f0ed;
+  --visora-accent: #2dd4bf;
+  /* ... all variables */
+}
+```
+
+## Next.js App Router
+
+```tsx
+// app/layout.tsx
+import { ThemeProvider } from "@visora/react";
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider defaultMode="system">
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+The `<ThemeProvider>` automatically adds `.visora-light` or `.visora-dark` to `<html>` and persists the preference to `localStorage`.
+
+## Vite / Any Framework
+
+```tsx
+import { ThemeProvider } from "@visora/react";
+
+function App() {
+  return (
+    <ThemeProvider defaultMode="system">
+      <YourApp />
+    </ThemeProvider>
+  );
+}
+```
+
+## Usage with Tailwind CSS v4
+
+Use the `@theme` directive to map Visora CSS variables to Tailwind utilities:
+
+```css
+@import "tailwindcss";
+@import "@visora/tokens/globals.css";
+
+@theme {
+  --color-visora-bg: var(--visora-bg);
+  --color-visora-fg: var(--visora-fg);
+  --color-visora-accent: var(--visora-accent);
+  --color-visora-muted: var(--visora-muted);
+  --color-visora-border: var(--visora-border);
+}
+```
+
+Then use Tailwind classes:
+
+```html
+<div className="bg-visora-bg text-visora-fg border-visora-border border">
+  <p className="text-visora-accent">Hello</p>
+</div>
+```
+
+## Without React
+
+If you're not using React, use the CSS output directly:
+
+```ts
+import { fullCss } from "@visora/tokens";
+
+// Inject into <head>
+const style = document.createElement("style");
+style.textContent = fullCss;
+document.head.appendChild(style);
+
+// Toggle dark mode
+function setMode(mode) {
+  document.documentElement.classList.remove("visora-light", "visora-dark");
+  document.documentElement.classList.add(`visora-${mode}`);
+}
+```
+
+## Programmatic Theme Generation
+
+```ts
+import { createTheme } from "@visora/themes";
+import { tokensToCss } from "@visora/tokens";
+
+const brandTheme = createTheme("dark", {
+  colors: { accent: "#f97316" },
+});
+
+const css = tokensToCss(brandTheme.tokens, ".my-custom-scope");
+console.log(css);
+```

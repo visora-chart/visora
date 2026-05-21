@@ -1,0 +1,95 @@
+---
+title: CSS Variables
+description: Complete list of generated CSS custom properties
+---
+
+Every Visora token maps to a CSS custom property. The variables are scoped under `.visora-light` / `:root` for light mode and `.visora-dark` for dark mode.
+
+## Color Variables
+
+| CSS Variable | Token |
+|-------------|-------|
+| `--visora-bg` | `colors.background` |
+| `--visora-fg` | `colors.foreground` |
+| `--visora-muted` | `colors.muted` |
+| `--visora-border` | `colors.border` |
+| `--visora-accent` | `colors.accent` |
+| `--visora-success` | `colors.success` |
+| `--visora-warning` | `colors.warning` |
+| `--visora-danger` | `colors.danger` |
+| `--visora-series-1` | `colors.series[0]` |
+| `--visora-series-2` | `colors.series[1]` |
+| `--visora-series-3` | `colors.series[2]` |
+| `--visora-series-4` | `colors.series[3]` |
+| `--visora-series-5` | `colors.series[4]` |
+| `--visora-series-6` | `colors.series[5]` |
+
+## Typography Variables
+
+| CSS Variable | Token |
+|-------------|-------|
+| `--visora-font-sans` | `typography.fontSans` |
+| `--visora-font-mono` | `typography.fontMono` |
+| `--visora-text-xs` | `typography.sizeXs` |
+| `--visora-text-sm` | `typography.sizeSm` |
+| `--visora-text-md` | `typography.sizeMd` |
+| `--visora-text-lg` | `typography.sizeLg` |
+| `--visora-text-xl` | `typography.sizeXl` |
+
+## Spacing Variables
+
+| CSS Variable | Token | Default |
+|-------------|-------|---------|
+| `--visora-space-xs` | `spacing.xs` | `4px` |
+| `--visora-space-sm` | `spacing.sm` | `8px` |
+| `--visora-space-md` | `spacing.md` | `12px` |
+| `--visora-space-lg` | `spacing.lg` | `16px` |
+| `--visora-space-xl` | `spacing.xl` | `24px` |
+
+## Radius Variables
+
+| CSS Variable | Token | Default |
+|-------------|-------|---------|
+| `--visora-radius-sm` | `radius.sm` | `4px` |
+| `--visora-radius-md` | `radius.md` | `8px` |
+| `--visora-radius-lg` | `radius.lg` | `12px` |
+
+## Motion Variables
+
+| CSS Variable | Token | Default |
+|-------------|-------|---------|
+| `--visora-duration-fast` | `motion.durationFast` | `150ms` |
+| `--visora-duration-base` | `motion.durationBase` | `260ms` |
+| `--visora-duration-slow` | `motion.durationSlow` | `420ms` |
+| `--visora-easing-standard` | `motion.easingStandard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` |
+
+## Generated CSS
+
+When you use `<ThemeProvider>` or `<ChartRoot>`, the CSS variables are applied automatically. You can also generate the raw CSS:
+
+```ts
+import { lightCss, darkCss, fullCss } from "@visora/tokens";
+
+// Light mode (scoped to .visora-light, :root)
+console.log(lightCss);
+
+// Dark mode (scoped to .visora-dark)
+console.log(darkCss);
+
+// Combined
+console.log(fullCss);
+```
+
+## Using Variables in Your Own CSS
+
+```css
+.my-tooltip {
+  background: var(--visora-bg);
+  color: var(--visora-fg);
+  border: 1px solid var(--visora-border);
+  border-radius: var(--visora-radius-md);
+  font-family: var(--visora-font-sans);
+  font-size: var(--visora-text-sm);
+  padding: var(--visora-space-sm) var(--visora-space-md);
+}
+```

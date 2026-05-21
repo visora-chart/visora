@@ -1,0 +1,29 @@
+---
+title: Charts/Axis
+---
+
+import { Meta, Story, ArgsTable, Canvas } from "@storybook/blocks";
+import { Chart } from "../components/Chart";
+
+<Meta title="Charts/Axis" component={Chart.Axis} />
+
+# Chart Axis
+
+A basic axis for chart orientation.
+
+<Canvas>
+  <Story name="Default">
+    <Chart.Root
+      data={[
+        { x: 1, y: 2 },
+        { x: 2, y: 4 },
+      ]}
+      xKey="x"
+      yKey="y"
+    >
+      <Chart.Axis />
+    </Chart.Root>
+  </Story>
+</Canvas>
+
+<ArgsTable of={Chart.Axis} />

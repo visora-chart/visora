@@ -1,0 +1,27 @@
+---
+title: Mixed
+description: Combined bar and line chart for comparative trends.
+---
+
+## Preview
+
+<ChartPreview kind="mixed" />
+
+## Props
+
+<ChartPropsTable kind="mixed" />
+
+## Usage
+
+```tsx
+<MixedChart
+  data={[
+    { x: 1, y: 23 },
+    { x: 2, y: 34 },
+    { x: 3, y: 29 },
+  ]}
+  xKey="x"
+  yKey="y"
+  ariaLabel="Mixed chart example"
+/>
+```

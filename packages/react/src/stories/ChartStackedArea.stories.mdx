@@ -1,0 +1,29 @@
+---
+title: Charts/StackedArea
+---
+
+import { Meta, Story, ArgsTable, Canvas } from "@storybook/blocks";
+import { Chart } from "../components/Chart";
+
+<Meta title="Charts/StackedArea" component={Chart.StackedArea} />
+
+# Stacked Area Chart
+
+A stacked area chart for visualizing cumulative totals across multiple series.
+
+<Canvas>
+  <Story name="Default">
+    <Chart.Root
+      data={[
+        { x: 1, y: 2, y2: 3 },
+        { x: 2, y: 4, y2: 5 },
+      ]}
+      xKey="x"
+      yKey="y"
+    >
+      <Chart.StackedArea />
+    </Chart.Root>
+  </Story>
+</Canvas>
+
+<ArgsTable of={Chart.StackedArea} />

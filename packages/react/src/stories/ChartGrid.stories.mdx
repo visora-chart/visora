@@ -1,0 +1,29 @@
+---
+title: Charts/Grid
+---
+
+import { Meta, Story, ArgsTable, Canvas } from "@storybook/blocks";
+import { Chart } from "../components/Chart";
+
+<Meta title="Charts/Grid" component={Chart.Grid} />
+
+# Chart Grid
+
+A grid for chart background reference lines.
+
+<Canvas>
+  <Story name="Default">
+    <Chart.Root
+      data={[
+        { x: 1, y: 2 },
+        { x: 2, y: 4 },
+      ]}
+      xKey="x"
+      yKey="y"
+    >
+      <Chart.Grid />
+    </Chart.Root>
+  </Story>
+</Canvas>
+
+<ArgsTable of={Chart.Grid} />

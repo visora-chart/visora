@@ -1,0 +1,29 @@
+---
+title: Charts/Pie
+---
+
+import { Meta, Story, ArgsTable, Canvas } from "@storybook/blocks";
+import { Chart } from "../components/Chart";
+
+<Meta title="Charts/Pie" component={Chart.Pie} />
+
+# Pie Chart
+
+A pie chart for showing proportions of a whole.
+
+<Canvas>
+  <Story name="Default">
+    <Chart.Root
+      data={[
+        { label: "A", value: 30 },
+        { label: "B", value: 70 },
+      ]}
+      xKey="label"
+      yKey="value"
+    >
+      <Chart.Pie valueKey="value" labelKey="label" />
+    </Chart.Root>
+  </Story>
+</Canvas>
+
+<ArgsTable of={Chart.Pie} />

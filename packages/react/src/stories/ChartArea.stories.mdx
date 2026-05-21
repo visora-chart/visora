@@ -1,0 +1,29 @@
+---
+title: Charts/Area
+---
+
+import { Meta, Story, ArgsTable, Canvas } from "@storybook/blocks";
+import { Chart } from "../components/Chart";
+
+<Meta title="Charts/Area" component={Chart.Area} />
+
+# Area Chart
+
+A filled area chart for visualizing cumulative totals over time or categories.
+
+<Canvas>
+  <Story name="Default">
+    <Chart.Root
+      data={[
+        { x: 1, y: 2 },
+        { x: 2, y: 4 },
+      ]}
+      xKey="x"
+      yKey="y"
+    >
+      <Chart.Area xKey="x" yKey="y" />
+    </Chart.Root>
+  </Story>
+</Canvas>
+
+<ArgsTable of={Chart.Area} />

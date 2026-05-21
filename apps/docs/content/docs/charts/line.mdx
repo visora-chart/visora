@@ -1,0 +1,27 @@
+---
+title: Line Chart
+description: Time series and trends
+---
+
+## Preview
+
+<ChartPreview kind="line" />
+
+## Props
+
+<ChartPropsTable kind="line" />
+
+## Usage
+
+```tsx
+<LineChart
+  data={[
+    { x: 1, y: 23 },
+    { x: 2, y: 34 },
+    { x: 3, y: 29 },
+  ]}
+  xKey="x"
+  yKey="y"
+  ariaLabel="Line performance chart"
+/>
+```

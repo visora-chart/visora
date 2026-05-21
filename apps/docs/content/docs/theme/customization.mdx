@@ -1,0 +1,104 @@
+---
+title: Custom Themes
+description: Create, override, and extend Visora themes
+---
+
+## Creating a Custom Theme
+
+Use `createTheme()` from `@visora/themes` to build a theme with overrides:
+
+```tsx
+import { createTheme } from "@visora/themes";
+
+const brandTheme = createTheme("light", {
+  colors: {
+    accent: "#6366f1",
+    background: "#fafafa",
+    foreground: "#18181b",
+    series: ["#6366f1", "#8b5cf6", "#a78bfa", "#c4b5fd", "#d8b4fe", "#e9d5ff"],
+  },
+  radius: {
+    sm: 2,
+    md: 4,
+    lg: 8,
+  },
+});
+```
+
+## Using a Custom Theme
+
+Pass it to `<ChartRoot>` or any high-level chart component:
+
+```tsx
+<LineChart data={data} xKey="x" yKey="y" theme={brandTheme} />
+```
+
+## Using with CSS Variables
+
+Generate a CSS string for embedding in `globals.css`:
+
+```tsx
+import { themeToCss } from "@visora/themes";
+import { lightCss, darkCss, fullCss } from "@visora/tokens";
+
+// Full theme CSS for both modes
+const styles = fullCss;
+
+// Or generate from a custom theme
+const customCss = themeToCss(brandTheme);
+```
+
+## Multi-Mode Custom Themes
+
+Create coordinated light and dark themes:
+
+```tsx
+const brandLight = createTheme("light", {
+  colors: { accent: "#6366f1", background: "#fafafa" },
+});
+
+const brandDark = createTheme("dark", {
+  colors: { accent: "#a78bfa", background: "#09090b" },
+});
+```
+
+Then use the `<ThemeProvider>` alongside your own theme resolution logic.
+
+## Full Override Example
+
+```tsx
+import { createTheme, lightTheme } from "@visora/themes";
+import type { VisoraTokens } from "@visora/tokens";
+
+const overrides: Partial<VisoraTokens> = {
+  colors: {
+    ...lightTheme.tokens.colors,
+    accent: "#e11d48",
+    series: ["#e11d48", "#f43f5e", "#fb7185", "#fda4af", "#fecdd3", "#ffe4e6"],
+  },
+  typography: {
+    fontSans: "'Inter', sans-serif",
+    fontMono: "'JetBrains Mono', monospace",
+  },
+  spacing: {
+    xs: 2,
+    sm: 6,
+    md: 10,
+    lg: 14,
+    xl: 20,
+  },
+  radius: {
+    sm: 2,
+    md: 4,
+    lg: 6,
+  },
+  motion: {
+    durationFast: 100,
+    durationBase: 200,
+    durationSlow: 350,
+    easingStandard: [0.4, 0, 0.2, 1],
+  },
+};
+
+const customTheme = createTheme("light", overrides);
+```

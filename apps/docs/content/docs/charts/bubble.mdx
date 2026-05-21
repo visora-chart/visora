@@ -1,0 +1,27 @@
+---
+title: Bubble
+description: Scatter-style chart for correlation and distribution.
+---
+
+## Preview
+
+<ChartPreview kind="bubble" />
+
+## Props
+
+<ChartPropsTable kind="bubble" />
+
+## Usage
+
+```tsx
+<BubbleChart
+  data={[
+    { x: 1, y: 23 },
+    { x: 2, y: 34 },
+    { x: 3, y: 29 },
+  ]}
+  xKey="x"
+  yKey="y"
+  ariaLabel="Bubble chart example"
+/>
+```

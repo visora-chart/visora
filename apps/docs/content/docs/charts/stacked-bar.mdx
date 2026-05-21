@@ -1,0 +1,27 @@
+---
+title: Stacked Bar
+description: Stacked categorical chart API alias.
+---
+
+## Preview
+
+<ChartPreview kind="stacked-bar" />
+
+## Props
+
+<ChartPropsTable kind="stacked-bar" />
+
+## Usage
+
+```tsx
+<StackedBarChart
+  data={[
+    { x: 1, y: 23 },
+    { x: 2, y: 34 },
+    { x: 3, y: 29 },
+  ]}
+  xKey="x"
+  yKey="y"
+  ariaLabel="Stacked Bar chart example"
+/>
+```
