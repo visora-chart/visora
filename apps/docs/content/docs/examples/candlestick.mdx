@@ -1,0 +1,35 @@
+---
+title: Candlestick
+description: Financial candlestick chart using Chart.Candlestick
+---
+
+Candlestick charts visualize open, high, low, and close (OHLC) values for financial data. Each candlestick shows the price range (high-low) as a thin vertical line (wick) and the open-close range as a thick body — green when close > open (bullish) and red when close < open (bearish).
+
+<ChartPlayground kind="candlestick" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { date: "Mon", open: 45, high: 55, low: 40, close: 52 },
+  { date: "Tue", open: 52, high: 58, low: 47, close: 48 },
+  { date: "Wed", open: 48, high: 56, low: 44, close: 55 },
+  { date: "Thu", open: 55, high: 60, low: 50, close: 53 },
+  { date: "Fri", open: 53, high: 59, low: 49, close: 57 },
+];
+
+export function CandlestickChart() {
+  return (
+    <Chart.Root data={data} xKey="date" yKey="high">
+      <Chart.Grid />
+      <Chart.Candlestick />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="candlestick" />

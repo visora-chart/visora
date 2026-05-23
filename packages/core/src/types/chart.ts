@@ -9,24 +9,16 @@ export type Accessor<T extends DataRecord, K extends keyof T> = (
 
 export type ChartKind =
   | "line"
-  | "multi-line"
   | "area"
-  | "stacked-area"
-  | "spline"
-  | "step-line"
   | "bar"
-  | "horizontal-bar"
-  | "grouped-bar"
   | "stacked-bar"
   | "mixed"
-  | "combo"
   | "pie"
   | "donut"
-  | "polar-area"
   | "radial-bar"
   | "gauge"
   | "radar"
-  | "scatter"
+  | "scatter-plot"
   | "bubble"
   | "histogram"
   | "box-plot"
@@ -35,14 +27,9 @@ export type ChartKind =
   | "treemap"
   | "sunburst"
   | "candlestick"
-  | "ohlc"
   | "funnel"
-  | "sankey"
   | "timeline"
-  | "realtime"
-  | "sparkline"
-  | "streamgraph"
-  | "parallel-coordinates";
+  | "sparkline";
 
 export type Domain = [number, number] | [Date, Date] | readonly string[];
 

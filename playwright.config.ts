@@ -8,7 +8,7 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    command: "pnpm docs",
+    command: "pnpm dev:docs",
     port: 3000,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

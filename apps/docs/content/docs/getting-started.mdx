@@ -1,0 +1,194 @@
+---
+title: Getting Started
+description: Install and use Visora in your project
+---
+
+## Installation
+
+```bash
+pnpm add @visora/react @visora/themes
+# or
+npm install @visora/react @visora/themes
+# or
+yarn add @visora/react @visora/themes
+```
+
+## React Usage
+
+Visora uses a **compound component pattern**. Compose chart elements like building blocks inside `Chart.Root`.
+
+### Basic Line Chart
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { x: 1, y: 23 },
+  { x: 2, y: 34 },
+  { x: 3, y: 29 },
+];
+
+export function MyChart() {
+  return (
+    <Chart.Root data={data} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Line />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+### Bar Chart
+
+Swap `Chart.Line` for `Chart.Bar`:
+
+```tsx
+<Chart.Root data={data} xKey="x" yKey="y">
+  <Chart.Grid />
+  <Chart.Bar />
+  <Chart.Axis />
+  <Chart.Tooltip />
+</Chart.Root>
+```
+
+### Combined Marks
+
+Add multiple marks to the same chart:
+
+```tsx
+<Chart.Root data={data} xKey="x" yKey="y">
+  <Chart.Grid />
+  <Chart.Bar />
+  <Chart.Line color="#c2410c" />
+  <Chart.Axis />
+  <Chart.Tooltip />
+</Chart.Root>
+```
+
+### Area Chart
+
+```tsx
+<Chart.Root data={data} xKey="x" yKey="y">
+  <Chart.Grid />
+  <Chart.Area />
+  <Chart.Axis />
+  <Chart.Tooltip />
+</Chart.Root>
+```
+
+### Pie / Donut
+
+Pie-family charts use `valueKey` instead of `xKey`/`yKey`:
+
+```tsx
+const pieData = [
+  { label: "Search", value: 31, color: "#0f766e" },
+  { label: "Payments", value: 24, color: "#2563eb" },
+];
+
+<Chart.Root data={pieData}>
+  <Chart.Pie valueKey="value" />
+  <Chart.Tooltip />
+</Chart.Root>
+```
+
+For a donut:
+
+```tsx
+<Chart.Root data={pieData}>
+  <Chart.Donut valueKey="value" />
+</Chart.Root>
+```
+
+## All Primitives
+
+| Component | Description |
+|-----------|-------------|
+| `Chart.Grid` | Cartesian grid lines |
+| `Chart.Axis` | X and Y axis |
+| `Chart.Line` | Line series |
+| `Chart.Area` | Filled area series |
+| `Chart.Bar` | Vertical bars |
+| `Chart.StackedBar` | Stacked bars (requires `seriesKeys` + `xKey`) |
+| `Chart.Scatter` | Scatter dots |
+| `Chart.Bubble` | Sized bubbles |
+| `Chart.Pie` | Pie slices (`valueKey`) |
+| `Chart.Donut` | Donut rings (`valueKey`) |
+| `Chart.RadialBar` | Radial bars (`valueKey`) |
+| `Chart.Gauge` | Gauge dial (`valueKey`) |
+| `Chart.Radar` | Radar polygon |
+| `Chart.Histogram` | Binned frequency bars |
+| `Chart.BoxPlot` | Statistical box + whiskers |
+| `Chart.ViolinPlot` | KDE density shape |
+| `Chart.Heatmap` | Intensity grid |
+| `Chart.Treemap` | Proportion rectangles |
+| `Chart.Sunburst` | Multi-ring arcs |
+| `Chart.Tooltip` | Interactive tooltip |
+| `Chart.Legend` | Series legend |
+
+## Theming
+
+Wrap your app with `ThemeProvider` for automatic light/dark detection:
+
+```tsx
+import { ThemeProvider } from "@visora/react";
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <YourChart />
+    </ThemeProvider>
+  );
+}
+```
+
+See the [Theme](/docs/theme) section for token reference and customization.
+
+## HTML / Vanilla JS
+
+You can use `@visora/core` for chart math and render SVG manually in any project.
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "@visora/core": "https://esm.sh/@visora/core"
+  }
+}
+</script>
+<script type="module">
+  import { computeLayout, computeLinearScale, normalizeSeries } from "@visora/core";
+
+  const data = [
+    { x: 1, y: 23 },
+    { x: 2, y: 34 },
+    { x: 3, y: 29 },
+  ];
+
+  const layout = computeLayout({ width: 400, height: 240 });
+  const series = normalizeSeries({ id: "primary", data, xKey: "x", yKey: "y" });
+  const yScale = computeLinearScale([0, 40], [layout.innerHeight, 0]);
+  const xScale = computeLinearScale([1, 3], [0, layout.innerWidth]);
+
+  const points = series.points.map((p) =>
+    `${xScale(Number(p.x))},${yScale(Number(p.y))}`
+  ).join(" ");
+
+  document.getElementById("chart").innerHTML = `
+    <svg width="${layout.width}" height="${layout.height}">
+      <polyline points="${points}" fill="none" stroke="#2563eb" stroke-width="2" />
+    </svg>
+  `;
+</script>
+```
+
+For theme tokens as CSS custom properties:
+
+```ts
+import { generateCssVariables } from "@visora/tokens";
+
+const css = generateCssVariables(lightTokens);
+// "--visora-bg: #ffffff; --visora-fg: #1a1a2e; ..."
+```

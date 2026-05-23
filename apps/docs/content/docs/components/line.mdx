@@ -1,0 +1,31 @@
+---
+title: Chart.Line
+description: Renders a line connecting data points
+---
+
+Plots data points connected by a straight line. Reads x/y scales from Chart.Root.
+
+<ChartPlayground kind="line" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+export function MyLine() {
+  return (
+    <Chart.Root data={[{ x: 1, y: 10 }, { x: 2, y: 25 }, { x: 3, y: 18 }]} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Line />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string` (optional) | inherited from Root | Line stroke color |

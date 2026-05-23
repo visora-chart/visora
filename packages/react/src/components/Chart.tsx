@@ -3,21 +3,16 @@ import {
   ChartArea,
   ChartAxis,
   ChartBar,
+  ChartCandlestick,
+  ChartGrid,
   ChartLegend,
   ChartLine,
   ChartScatter,
   ChartTooltip,
-  ChartMultiLine,
-  ChartStackedArea,
   ChartStackedBar,
-  ChartStepLine,
-  ChartHorizontalBar,
-  ChartGroupedBar,
   ChartMixed,
-  ChartCombo,
   ChartPie,
   ChartDonut,
-  ChartPolarArea,
   ChartRadialBar,
   ChartGauge,
   ChartRadar,
@@ -28,29 +23,20 @@ import {
   ChartHeatmap,
   ChartTreemap,
   ChartSunburst,
-} from "./ChartPrimitives";
-
-import type { FC } from "react";
+} from "./primitives";
 
 export interface ChartComponents {
   Root: typeof ChartRoot;
-  // Grid: typeof ChartGrid; // Not exported
+  Grid: typeof ChartGrid;
   Axis: typeof ChartAxis;
   Line: typeof ChartLine;
-  MultiLine: typeof ChartMultiLine;
   Area: typeof ChartArea;
-  StackedArea: typeof ChartStackedArea;
-  // Spline: typeof ChartSpline; // Not exported
-  StepLine: typeof ChartStepLine;
   Bar: typeof ChartBar;
-  HorizontalBar: typeof ChartHorizontalBar;
-  GroupedBar: typeof ChartGroupedBar;
+  Candlestick: typeof ChartCandlestick;
   StackedBar: typeof ChartStackedBar;
   Mixed: typeof ChartMixed;
-  Combo: typeof ChartCombo;
   Pie: typeof ChartPie;
   Donut: typeof ChartDonut;
-  PolarArea: typeof ChartPolarArea;
   RadialBar: typeof ChartRadialBar;
   Gauge: typeof ChartGauge;
   Radar: typeof ChartRadar;
@@ -62,28 +48,22 @@ export interface ChartComponents {
   Heatmap: typeof ChartHeatmap;
   Treemap: typeof ChartTreemap;
   Sunburst: typeof ChartSunburst;
-  // Candlestick, OHLC, Funnel, Sankey, Timeline, Realtime, Sparkline, Streamgraph, ParallelCoordinates: not exported
   Tooltip: typeof ChartTooltip;
   Legend: typeof ChartLegend;
 }
 
 export const Chart: ChartComponents = {
   Root: ChartRoot,
+  Grid: ChartGrid,
   Axis: ChartAxis,
   Line: ChartLine,
-  MultiLine: ChartMultiLine,
   Area: ChartArea,
-  StackedArea: ChartStackedArea,
-  StepLine: ChartStepLine,
   Bar: ChartBar,
-  HorizontalBar: ChartHorizontalBar,
-  GroupedBar: ChartGroupedBar,
+  Candlestick: ChartCandlestick,
   StackedBar: ChartStackedBar,
   Mixed: ChartMixed,
-  Combo: ChartCombo,
   Pie: ChartPie,
   Donut: ChartDonut,
-  PolarArea: ChartPolarArea,
   RadialBar: ChartRadialBar,
   Gauge: ChartGauge,
   Radar: ChartRadar,

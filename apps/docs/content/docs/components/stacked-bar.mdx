@@ -1,0 +1,36 @@
+---
+title: Chart.StackedBar
+description: Renders stacked vertical bars from multiple series
+---
+
+Stacks multiple series vertically in the same bar segment. Requires series keys and an xKey.
+
+<ChartPlayground kind="stacked-bar" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { month: "Jan", sales: 30, marketing: 20 },
+  { month: "Feb", sales: 40, marketing: 25 },
+];
+
+export function MyStackedBar() {
+  return (
+    <Chart.Root data={data} xKey="month" yKey="sales" height={300}>
+      <Chart.StackedBar seriesKeys={["sales", "marketing"]} xKey="month" />
+      <Chart.Axis />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `seriesKeys` | `string[]` | — | Keys for each stackable series |
+| `xKey` | `string` | — | Key for x-axis grouping |
+| `colors` | `string[]` (optional) | `[]` | Color palette for series |

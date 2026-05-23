@@ -1,0 +1,36 @@
+---
+title: Chart.RadialBar
+description: Renders bars arranged radially around a center
+---
+
+Displays data as concentric arcs around the center. Each data point becomes one ring.
+
+<ChartPlayground kind="radial-bar" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { label: "Search", value: 31 },
+  { label: "Payments", value: 24 },
+  { label: "Email", value: 18 },
+];
+
+export function MyRadialBar() {
+  return (
+    <Chart.Root data={data}>
+      <Chart.RadialBar valueKey="value" />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `valueKey` | `string` | — | Key for numeric values (required) |
+| `labelKey` | `string` (optional) | — | Key for slice labels |
+| `colors` | `string[]` (optional) | `[]` | Slice color palette |

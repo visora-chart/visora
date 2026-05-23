@@ -1,0 +1,35 @@
+---
+title: Chart.Treemap
+description: Renders proportionally sized rectangles using squarify
+---
+
+Partitions the chart area into rectangles proportional to each value. Uses a squarify algorithm.
+
+<ChartPlayground kind="treemap" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { name: "A", value: 40 },
+  { name: "B", value: 25 },
+  { name: "C", value: 20 },
+  { name: "D", value: 15 },
+];
+
+export function MyTreemap() {
+  return (
+    <Chart.Root data={data} yKey="value">
+      <Chart.Treemap />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `color` | `string` (optional) | inherited from Root; Rectangle fill color |

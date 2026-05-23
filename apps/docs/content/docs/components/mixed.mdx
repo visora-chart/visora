@@ -1,0 +1,37 @@
+---
+title: Chart.Mixed
+description: Combines bars and lines in the same chart
+---
+
+Renders both Chart.Bar and Chart.Line in a single group. A convenience for common mixed charts.
+
+<ChartPlayground kind="mixed" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { x: "Jan", y: 100, z: 80 },
+  { x: "Feb", y: 120, z: 95 },
+  { x: "Mar", y: 110, z: 105 },
+];
+
+export function MyMixed() {
+  return (
+    <Chart.Root data={data} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Mixed />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `color` | `string` (optional) | inherited from Root; Series color |

@@ -1,0 +1,35 @@
+---
+title: Chart.Heatmap
+description: Renders an intensity grid
+---
+
+Displays a grid of rectangles colored by value intensity.
+
+<ChartPlayground kind="heatmap" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { x: 0, y: 0, value: 10 },
+  { x: 0, y: 1, value: 20 },
+  { x: 1, y: 0, value: 30 },
+  { x: 1, y: 1, value: 40 },
+];
+
+export function MyHeatmap() {
+  return (
+    <Chart.Root data={data} xKey="x" yKey="y">
+      <Chart.Heatmap />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `color` | `string` (optional) | inherited from Root; Heatmap tile color |

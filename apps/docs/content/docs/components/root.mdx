@@ -1,0 +1,38 @@
+---
+title: Chart.Root
+description: Container component that provides data context, scales, and layout
+---
+
+The `Chart.Root` component is the top-level container for all chart primitives. It establishes the data context, computes scales from the provided `data`, `xKey`, and `yKey` props, and passes layout and theme information down to child components such as `Chart.Grid`, `Chart.Line`, `Chart.Axis`, and `Chart.Tooltip`.
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+export function MyChart() {
+  return (
+    <Chart.Root data={[{ x: 1, y: 10 }, { x: 2, y: 20 }, { x: 3, y: 15 }]} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Line />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `readonly T[]` | — | Array of data records |
+| `xKey` | `Extract<keyof T, string>` (optional) | `""` | Key for x-axis values |
+| `yKey` | `Extract<keyof T, string>` (optional) | `""` | Key for y-axis values |
+| `width` | `number` (optional) | container width | Explicit chart width |
+| `height` | `number` (optional) | `320` | Chart height |
+| `margin` | `Partial<CartesianMargin>` (optional) | default margins | Chart margin configuration |
+| `className` | `string` (optional) | — | Additional CSS class |
+| `ariaLabel` | `string` (optional) | `"Chart"` | Accessible label for the SVG |
+| `color` | `string` (optional) | — | Default series color |
+| `theme` | `VisoraTheme` (optional) | `lightTheme` | Theme object |

@@ -2,16 +2,16 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import {
   ChartCoverageTable,
-  ChartPreview,
   ChartPropsTable,
 } from "@/components/chart-doc-widgets";
+import { ChartPlayground } from "@/components/props-playground";
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
-    ChartPreview,
     ChartPropsTable,
     ChartCoverageTable,
+    ChartPlayground,
     ...components,
   } satisfies MDXComponents;
 }

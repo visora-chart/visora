@@ -3,36 +3,60 @@ title: Overview
 description: Visora chart ecosystem overview
 ---
 
-# Visora Chart Ecosystem
+Visora is a modular chart system with a compound component API inspired by Radix UI and shadcn/ui.
 
-Visora is a modular chart system built around a pure core engine and a composable React API.
+## Quick Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { month: "Jan", revenue: 23 },
+  { month: "Feb", revenue: 34 },
+  { month: "Mar", revenue: 29 },
+];
+
+export function SalesChart() {
+  return (
+    <Chart.Root data={data} xKey="month" yKey="revenue">
+      <Chart.Grid />
+      <Chart.Bar />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
 
 ## Package Architecture
 
-- @visora/core: pure math, scales, layouts, geometry and tooltip positioning
-- @visora/react: declarative components and composable primitives
-- @visora/themes and @visora/tokens: semantic design system and CSS variable bridge
-- @visora/animations: reusable motion presets
-- @visora/hooks and @visora/utils: shared foundation modules
+| Package | Role |
+|---------|------|
+| `@visora/core` | Pure math, scales, layouts, geometry, tooltip positioning |
+| `@visora/react` | Declarative React components and compound primitives |
+| `@visora/themes` | Semantic design system (light/dark) |
+| `@visora/tokens` | CSS variable bridge |
+| `@visora/animations` | Reusable motion presets |
+| `@visora/hooks` | Shared React hooks |
+| `@visora/utils` | Shared utilities |
 
-## API Style
+## Compound API
 
-High-level components cover common use cases while keeping extension points open.
+Build custom charts by composing primitives inside `Chart.Root`:
 
-| Component               | Purpose                      |
-| ----------------------- | ---------------------------- |
-| LineChart               | Time series and trends       |
-| BarChart                | Categorical comparisons      |
-| PieChart and DonutChart | Proportion and composition   |
-| ScatterPlot             | Correlation and distribution |
-| MixedChart              | Overlayed chart strategies   |
+```tsx
+<Chart.Root data={data} xKey="x" yKey="y">
+  <Chart.Grid />
+  <Chart.Line />
+  <Chart.Axis />
+  <Chart.Tooltip />
+</Chart.Root>
+```
 
-## Theming System
-
-Visora includes a full design token system with light/dark mode, CSS variable generation, and React theme context. See the [Theme](/docs/theme) section for token reference, customization guides, and integration instructions.
+Swap primitives, mix marks, or add multiple series — everything reads from the shared context.
 
 ## Next Steps
 
-- Open the [charts](/docs/charts) section to see code examples.
-- Visit the [theme](/docs/theme) section for customization and theming.
-- Use @visora/react for production chart rendering.
+- [Getting Started](/docs/getting-started) — install and first chart
+- [Components](/docs/components) — all chart primitives with live examples
+- [Theme](/docs/theme) — tokens, CSS variables, customization

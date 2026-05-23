@@ -1,0 +1,34 @@
+---
+title: Chart.Radar
+description: Renders a radar / spider chart polygon
+---
+
+Plots each data point as a spoke on a circular grid with connecting polygon.
+
+<ChartPlayground kind="radar" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { metric: "Speed", score: 85 },
+  { metric: "Strength", score: 70 },
+  { metric: "Agility", score: 90 },
+];
+
+export function MyRadar() {
+  return (
+    <Chart.Root data={data} xKey="metric" yKey="score">
+      <Chart.Radar />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `color` | `string` (optional) | inherited from Root; Polygon fill and stroke color |

@@ -1,0 +1,35 @@
+---
+title: Chart.BoxPlot
+description: Renders statistical box and whisker plots grouped by xKey
+---
+
+Computes quartiles, median, whiskers, and outliers. Groups data by xKey.
+
+<ChartPlayground kind="box-plot" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { cat: "A", val: 12 }, { cat: "A", val: 15 }, { cat: "A", val: 18 },
+  { cat: "B", val: 22 }, { cat: "B", val: 27 }, { cat: "B", val: 31 },
+];
+
+export function MyBoxPlot() {
+  return (
+    <Chart.Root data={data} xKey="cat" yKey="val">
+      <Chart.Grid />
+      <Chart.BoxPlot />
+      <Chart.Axis />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `color` | `string` (optional) | inherited from Root; Box fill and stroke color |

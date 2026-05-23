@@ -1,0 +1,32 @@
+---
+title: Chart.Grid
+description: Renders Cartesian grid lines
+---
+
+Draws horizontal and vertical grid lines based on the computed tick values.
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { x: 1, y: 10 },
+  { x: 2, y: 20 },
+  { x: 3, y: 15 },
+];
+
+export function MyGrid() {
+  return (
+    <Chart.Root data={data} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Line />
+      <Chart.Axis />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+None — all values are read from the parent Chart.Root context.

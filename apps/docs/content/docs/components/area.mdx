@@ -1,0 +1,31 @@
+---
+title: Chart.Area
+description: Renders a filled area beneath a line
+---
+
+Draws an area from the line down to the baseline. Uses the same data context as Chart.Line.
+
+<ChartPlayground kind="area" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+export function MyArea() {
+  return (
+    <Chart.Root data={[{ x: 1, y: 10 }, { x: 2, y: 25 }, { x: 3, y: 18 }]} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Area />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string` (optional) | inherited from Root | Area fill color |

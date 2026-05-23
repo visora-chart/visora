@@ -1,0 +1,35 @@
+---
+title: Chart.Sunburst
+description: Renders multi-ring arc partitions
+---
+
+Show hierarchical proportions as concentric rings divided by value.
+
+<ChartPlayground kind="sunburst" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { category: "A", value: 30 },
+  { category: "B", value: 25 },
+  { category: "C", value: 20 },
+  { category: "D", value: 15 },
+];
+
+export function MySunburst() {
+  return (
+    <Chart.Root data={data} yKey="value">
+      <Chart.Sunburst />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `color` | `string` (optional) | inherited from Root; Arc fill color |

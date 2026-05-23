@@ -1,0 +1,29 @@
+---
+title: Sparkline
+description: Small inline chart using Chart.Line
+---
+
+Sparklines are compact line charts without axes or grid. Use `Chart.Line` with minimal chrome.
+
+<ChartPlayground kind="sparkline" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { t: 1, v: 10 }, { t: 2, v: 15 }, { t: 3, v: 13 },
+  { t: 4, v: 18 }, { t: 5, v: 14 }, { t: 6, v: 22 },
+];
+
+export function SparklineChart() {
+  return (
+    <Chart.Root data={data} xKey="t" yKey="v" height={60}>
+      <Chart.Line />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="sparkline" />

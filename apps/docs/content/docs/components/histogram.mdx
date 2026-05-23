@@ -1,0 +1,30 @@
+---
+title: Chart.Histogram
+description: Renders binned frequency bars
+---
+
+Automatically bins numeric y-values and renders a histogram.
+
+<ChartPlayground kind="histogram" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+export function MyHistogram() {
+  return (
+    <Chart.Root data={[...Array(50)].map((_, i) => ({ x: i, y: Math.random() * 100 }))} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Histogram />
+      <Chart.Axis />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string` (optional) | inherited from Root | Bar fill color |

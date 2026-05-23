@@ -1,11 +1,12 @@
+import React from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { LineChart } from "@visora/react";
+import { Chart } from "@visora/react";
 
 describe("LineChart", () => {
   it("renders accessible svg chart surface", () => {
     render(
-      <LineChart
+      <Chart.Root
         data={[
           { x: 1, y: 10 },
           { x: 2, y: 14 },
@@ -14,7 +15,9 @@ describe("LineChart", () => {
         xKey="x"
         yKey="y"
         ariaLabel="Revenue trend"
-      />,
+      >
+        <Chart.Line />
+      </Chart.Root>,
     );
 
     expect(screen.getByLabelText("Revenue trend")).toBeTruthy();

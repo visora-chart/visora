@@ -1,0 +1,31 @@
+---
+title: Chart.Bubble
+description: Renders circles sized by value
+---
+
+Like scatter but circle radius is proportional to y value.
+
+<ChartPlayground kind="bubble" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+export function MyBubble() {
+  return (
+    <Chart.Root data={[{ x: 1, y: 10 }, { x: 2, y: 25 }, { x: 3, y: 18 }]} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Bubble />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string` (optional) | inherited from Root | Circle fill color |

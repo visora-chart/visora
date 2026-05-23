@@ -1,0 +1,32 @@
+---
+title: Chart.Gauge
+description: Renders a gauge dial showing a single value
+---
+
+Displays a single value as an arc sweep from 0 to max on a semicircular gauge.
+
+<ChartPlayground kind="gauge" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [{ label: "CPU", value: 72 }];
+
+export function MyGauge() {
+  return (
+    <Chart.Root data={data}>
+      <Chart.Gauge valueKey="value" />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `valueKey` | `string` | — | Key for the gauge value (required) |
+| `labelKey` | `string` (optional) | — | Key for the gauge label |
+| `color` | `string` (optional) | inherited from Root | Arc color |

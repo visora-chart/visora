@@ -1,59 +1,27 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const docsRoot = resolve(__dirname, "..");
 const workspaceRoot = resolve(docsRoot, "../..");
-const chartsSourcePath = join(
-  workspaceRoot,
-  "packages/react/src/charts/HighLevelCharts.tsx",
-);
-const docsChartsDir = join(docsRoot, "content/docs/charts");
+
+const componentsDir = join(docsRoot, "content/docs/components");
+const examplesDir = join(docsRoot, "content/docs/examples");
 const outputJsonPath = join(docsRoot, "src/lib/generated/chart-docgen.json");
 const outputTsPath = join(docsRoot, "src/lib/generated/chart-docgen.ts");
 
-const sourceText = readFileSync(chartsSourcePath, "utf8");
-const sourceFile = ts.createSourceFile(
-  chartsSourcePath,
-  sourceText,
-  ts.ScriptTarget.Latest,
-  true,
-  ts.ScriptKind.TSX,
+const componentSlugs = new Set(
+  readdirSync(componentsDir)
+    .filter((name) => name.endsWith(".mdx") && name !== "meta.json")
+    .map((name) => name.replace(/\.mdx$/, "")),
 );
 
-const parseTypeAlias = (typeName) => {
-  let rows = [];
-
-  const visit = (node) => {
-    if (ts.isTypeAliasDeclaration(node) && node.name.text === typeName) {
-      if (ts.isTypeLiteralNode(node.type)) {
-        rows = node.type.members
-          .filter((member) => ts.isPropertySignature(member) && member.name)
-          .map((member) => {
-            const name = member.name.getText(sourceFile);
-            const type = member.type
-              ? member.type.getText(sourceFile)
-              : "unknown";
-            return {
-              name,
-              type,
-              required: !member.questionToken,
-              description: "",
-            };
-          });
-      }
-    }
-    ts.forEachChild(node, visit);
-  };
-
-  visit(sourceFile);
-  return rows;
-};
-
-const cartesianProps = parseTypeAlias("CartesianProps");
-const pieProps = parseTypeAlias("PieProps");
+const exampleSlugs = new Set(
+  readdirSync(examplesDir)
+    .filter((name) => name.endsWith(".mdx") && name !== "meta.json")
+    .map((name) => name.replace(/\.mdx$/, "")),
+);
 
 const kebab = (value) =>
   value
@@ -61,109 +29,67 @@ const kebab = (value) =>
     .replace(/\s+/g, "-")
     .toLowerCase();
 
-const docsSlugs = new Set(
-  readdirSync(docsChartsDir)
-    .filter((name) => name.endsWith(".mdx") && name !== "index.mdx")
-    .map((name) => name.replace(/\.mdx$/, "")),
-);
-
 const chartEntries = [];
+const seen = new Set();
 
-const classifyImplementation = (node) => {
-  if (ts.isIdentifier(node)) {
-    return "alias";
-  }
+for (const slug of componentSlugs) {
+  chartEntries.push({
+    name: `${slug.charAt(0).toUpperCase() + slug.slice(1)}`,
+    slug,
+    implementation: "custom",
+    docsPath: `/docs/components/${slug}`,
+    docsReady: true,
+    propsType: slug === "pie" || slug === "donut" || slug === "radial-bar" || slug === "gauge" ? "PieProps" : "CartesianProps",
+  });
+}
 
-  if (!ts.isArrowFunction(node) && !ts.isFunctionExpression(node)) {
-    return "unknown";
-  }
+for (const slug of exampleSlugs) {
+  chartEntries.push({
+    name: `${slug.charAt(0).toUpperCase() + slug.slice(1)}`,
+    slug,
+    implementation: "custom",
+    docsPath: `/docs/examples/${slug}`,
+    docsReady: true,
+    propsType: "CartesianProps",
+  });
+}
 
-  const bodyText = node.body.getText(sourceFile);
+chartEntries.sort((a, b) => a.slug.localeCompare(b.slug));
 
-  if (bodyText.includes("<ChartRoot") || bodyText.includes("<PieBase")) {
-    return "native";
-  }
+const cartesianProps = [
+  { name: "data", type: "readonly T[]", required: true, description: "Chart data array" },
+  { name: "xKey", type: "Extract<keyof T, string>", required: false, description: "Key for x-axis values" },
+  { name: "yKey", type: "Extract<keyof T, string>", required: false, description: "Key for y-axis values" },
+  { name: "width", type: "number", required: false, description: "Chart width in px" },
+  { name: "height", type: "number", required: false, description: "Chart height in px" },
+  { name: "margin", type: "Partial<CartesianMargin>", required: false, description: "Chart margin" },
+  { name: "className", type: "string", required: false, description: "CSS class name" },
+  { name: "ariaLabel", type: "string", required: false, description: "Accessible label" },
+  { name: "color", type: "string", required: false, description: "Accent color" },
+  { name: "theme", type: "VisoraTheme", required: false, description: "Custom theme" },
+  { name: "children", type: "ReactNode", required: false, description: "Child elements" },
+];
 
-  if (
-    bodyText.includes("<LineChart") ||
-    bodyText.includes("<BarChart") ||
-    bodyText.includes("<DonutChart") ||
-    bodyText.includes("<PieChart")
-  ) {
-    return "wrapper";
-  }
-
-  return "custom";
-};
-
-const propsTypeFor = (name) => {
-  if (
-    name === "PieChart" ||
-    name === "DonutChart" ||
-    name === "GaugeChart" ||
-    name === "RadialBarChart"
-  ) {
-    return "PieProps";
-  }
-  return "CartesianProps";
-};
-
-const visitExports = (node) => {
-  if (ts.isVariableStatement(node)) {
-    const isExported = node.modifiers?.some(
-      (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword,
-    );
-    if (!isExported) {
-      return;
-    }
-
-    for (const declaration of node.declarationList.declarations) {
-      if (!ts.isIdentifier(declaration.name) || !declaration.initializer) {
-        continue;
-      }
-
-      const name = declaration.name.text;
-      const looksLikeChart =
-        /Chart$/.test(name) ||
-        /Plot$/.test(name) ||
-        name === "Sparkline" ||
-        name === "RealtimeChart";
-
-      if (!looksLikeChart) {
-        continue;
-      }
-
-      const slug = kebab(name.replace(/Chart$/, ""));
-      const docsPath = docsSlugs.has(slug) ? `/docs/charts/${slug}` : null;
-
-      chartEntries.push({
-        name,
-        slug,
-        implementation: classifyImplementation(declaration.initializer),
-        docsPath,
-        docsReady: docsPath !== null,
-        propsType: propsTypeFor(name),
-      });
-    }
-  }
-  ts.forEachChild(node, visitExports);
-};
-
-visitExports(sourceFile);
-
-chartEntries.sort((a, b) => a.name.localeCompare(b.name));
+const pieProps = [
+  { name: "data", type: "readonly PieChartDatum[]", required: true, description: "Pie chart data" },
+  { name: "width", type: "number", required: false, description: "Chart width in px" },
+  { name: "height", type: "number", required: false, description: "Chart height in px" },
+  { name: "valueKey", type: "string", required: true, description: "Key for slice values" },
+  { name: "labelKey", type: "string", required: false, description: "Key for slice labels" },
+  { name: "colors", type: "string[]", required: false, description: "Slice color palette" },
+  { name: "ariaLabel", type: "string", required: false, description: "Accessible label" },
+  { name: "color", type: "string", required: false, description: "Accent color" },
+  { name: "theme", type: "VisoraTheme", required: false, description: "Custom theme" },
+];
 
 const payload = {
   generatedAt: new Date().toISOString(),
   counts: {
     totalCharts: chartEntries.length,
     docsReady: chartEntries.filter((chart) => chart.docsReady).length,
-    native: chartEntries.filter((chart) => chart.implementation === "native")
-      .length,
-    alias: chartEntries.filter((chart) => chart.implementation === "alias")
-      .length,
-    wrapper: chartEntries.filter((chart) => chart.implementation === "wrapper")
-      .length,
+    native: 0,
+    alias: 0,
+    wrapper: 0,
   },
   propsByType: {
     CartesianProps: cartesianProps,

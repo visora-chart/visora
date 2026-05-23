@@ -1,0 +1,35 @@
+---
+title: Chart.ViolinPlot
+description: Renders mirrored KDE density shapes grouped by xKey
+---
+
+Computes kernel density estimation and draws mirrored violin shapes.
+
+<ChartPlayground kind="violin-plot" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { cat: "A", val: 12 }, { cat: "A", val: 15 }, { cat: "A", val: 18 },
+  { cat: "B", val: 22 }, { cat: "B", val: 27 }, { cat: "B", val: 31 },
+];
+
+export function MyViolinPlot() {
+  return (
+    <Chart.Root data={data} xKey="cat" yKey="val">
+      <Chart.Grid />
+      <Chart.ViolinPlot />
+      <Chart.Axis />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `color` | `string` (optional) | inherited from Root; Violin fill and stroke color |

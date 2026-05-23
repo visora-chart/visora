@@ -1,0 +1,31 @@
+---
+title: Chart.Bar
+description: Renders vertical bar marks
+---
+
+Draws vertical bars for each data point. Bar width is automatically computed based on data density.
+
+<ChartPlayground kind="bar" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+export function MyBar() {
+  return (
+    <Chart.Root data={[{ x: "A", y: 30 }, { x: "B", y: 45 }, { x: "C", y: 22 }]} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Bar />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string` (optional) | inherited from Root | Bar fill color |

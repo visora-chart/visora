@@ -1,0 +1,33 @@
+{
+  "title": "Components",
+  "pages": [
+    "root",
+    "---Cartesian---",
+    "line",
+    "area",
+    "bar",
+    "stacked-bar",
+    "scatter",
+    "bubble",
+    "histogram",
+    "---Polar---",
+    "pie",
+    "donut",
+    "radial-bar",
+    "gauge",
+    "---Statistical---",
+    "box-plot",
+    "violin-plot",
+    "---Specialized---",
+    "radar",
+    "heatmap",
+    "treemap",
+    "sunburst",
+    "mixed",
+    "---Overlay---",
+    "grid",
+    "axis",
+    "tooltip",
+    "legend"
+  ]
+}

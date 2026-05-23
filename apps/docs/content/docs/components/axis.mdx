@@ -1,0 +1,31 @@
+---
+title: Chart.Axis
+description: Renders the x-axis line
+---
+
+Draws the x-axis line at the bottom of the plot area.
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { x: 1, y: 10 },
+  { x: 2, y: 20 },
+  { x: 3, y: 15 },
+];
+
+export function MyAxis() {
+  return (
+    <Chart.Root data={data} xKey="x" yKey="y">
+      <Chart.Line />
+      <Chart.Axis />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+None.

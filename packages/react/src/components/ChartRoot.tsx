@@ -18,8 +18,8 @@ type ChartRootProps<T extends DataRecord> = BaseChartProps<T> & {
 
 export const ChartRoot = <T extends DataRecord>({
   data,
-  xKey,
-  yKey,
+  xKey = "" as Extract<keyof T, string>,
+  yKey = "" as Extract<keyof T, string>,
   width,
   height = 320,
   margin,
@@ -98,6 +98,8 @@ export const ChartRoot = <T extends DataRecord>({
           color: color ?? resolvedTheme.tokens.colors.accent,
           tooltip,
           setTooltip,
+          xKey,
+          yKey,
         }}
       >
         <svg

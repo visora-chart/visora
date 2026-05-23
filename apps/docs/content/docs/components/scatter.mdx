@@ -1,0 +1,31 @@
+---
+title: Chart.Scatter
+description: Renders individual data points as circles
+---
+
+Draws a circle at each (x, y) coordinate.
+
+<ChartPlayground kind="scatter" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+export function MyScatter() {
+  return (
+    <Chart.Root data={[{ x: 1, y: 10 }, { x: 2, y: 25 }, { x: 3, y: 18 }]} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Scatter />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string` (optional) | inherited from Root | Circle fill color |

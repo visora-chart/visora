@@ -6,7 +6,7 @@ export default defineBuildConfig({
   declaration: true,
   sourcemap: true,
   rollup: {
-    emitCJS: false,
+    emitCJS: true,
     inlineDependencies: true,
   },
 });

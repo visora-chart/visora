@@ -14,6 +14,8 @@ export type ChartContextValue<
   color: string;
   tooltip: TooltipPosition | null;
   setTooltip: (value: TooltipPosition | null) => void;
+  xKey: Extract<keyof TDatum, string>;
+  yKey: Extract<keyof TDatum, string>;
 };
 
 const ChartContext = createContext<ChartContextValue | null>(null);
@@ -29,3 +31,5 @@ export const useChartContext = <
   }
   return context as ChartContextValue<TDatum>;
 };
+
+export { ChartContext };

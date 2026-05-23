@@ -1,25 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import {
-  AreaChart,
-  BarChart,
-  BubbleChart,
-  CandlestickChart,
-  DonutChart,
-  FunnelChart,
-  GaugeChart,
-  LineChart,
-  MixedChart,
-  PieChart,
-  RadarChart,
-  RadialBarChart,
-  RealtimeChart,
-  ScatterPlot,
-  Sparkline,
-  StackedBarChart,
-  TimelineChart,
-} from "@visora/react";
+import { Chart } from "@visora/react";
 import { chartDocgen } from "@/lib/generated/chart-docgen";
 import type {
   ChartDocgenEntry,
@@ -32,19 +14,25 @@ type ChartKind =
   | "bar"
   | "pie"
   | "area"
+  | "scatter"
   | "bubble"
+  | "box-plot"
   | "candlestick"
   | "donut"
   | "funnel"
   | "gauge"
+  | "heatmap"
+  | "histogram"
   | "mixed"
   | "radar"
   | "radial-bar"
-  | "realtime"
   | "scatter-plot"
   | "sparkline"
   | "stacked-bar"
-  | "timeline";
+  | "sunburst"
+  | "timeline"
+  | "treemap"
+  | "violin-plot";
 
 type ChartPreviewProps = {
   kind: ChartKind;
@@ -71,6 +59,14 @@ const pieData = [
   { label: "Infra", value: 14, color: "#7c3aed" },
 ] as const;
 
+const candlestickData = [
+  { x: 1, open: 45, high: 55, low: 40, close: 52 },
+  { x: 2, open: 52, high: 58, low: 47, close: 48 },
+  { x: 3, open: 48, high: 56, low: 44, close: 55 },
+  { x: 4, open: 55, high: 60, low: 50, close: 53 },
+  { x: 5, open: 53, high: 59, low: 49, close: 57 },
+] as const;
+
 const isPieFamily = (kind: ChartKind): boolean =>
   kind === "pie" ||
   kind === "donut" ||
@@ -83,18 +79,24 @@ const tableRows: Record<ChartKind, PropsRow[]> = {
   pie: generated.propsByType.PieProps,
   area: generated.propsByType.CartesianProps,
   bubble: generated.propsByType.CartesianProps,
+  "box-plot": generated.propsByType.CartesianProps,
   candlestick: generated.propsByType.CartesianProps,
   donut: generated.propsByType.PieProps,
   funnel: generated.propsByType.CartesianProps,
   gauge: generated.propsByType.PieProps,
+  heatmap: generated.propsByType.CartesianProps,
+  histogram: generated.propsByType.CartesianProps,
   mixed: generated.propsByType.CartesianProps,
   radar: generated.propsByType.CartesianProps,
   "radial-bar": generated.propsByType.PieProps,
-  realtime: generated.propsByType.CartesianProps,
+  scatter: generated.propsByType.CartesianProps,
   "scatter-plot": generated.propsByType.CartesianProps,
   sparkline: generated.propsByType.CartesianProps,
   "stacked-bar": generated.propsByType.CartesianProps,
+  sunburst: generated.propsByType.CartesianProps,
   timeline: generated.propsByType.CartesianProps,
+  treemap: generated.propsByType.CartesianProps,
+  "violin-plot": generated.propsByType.CartesianProps,
 };
 
 const PreviewShell = ({ children }: { children: ReactNode }) => (
@@ -120,44 +122,125 @@ export function ChartPreview({ kind }: ChartPreviewProps) {
   };
 
   const previewByKind: Record<ChartKind, ReactNode> = {
-    line: <LineChart {...cartesianProps} ariaLabel="Line chart preview" />,
-    bar: <BarChart {...cartesianProps} ariaLabel="Bar chart preview" />,
-    pie: <PieChart {...pieProps} ariaLabel="Pie chart preview" />,
-    area: <AreaChart {...cartesianProps} ariaLabel="Area chart preview" />,
+    line: (
+      <Chart.Root {...cartesianProps} ariaLabel="Line chart preview">
+        <Chart.Grid /><Chart.Line /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    bar: (
+      <Chart.Root {...cartesianProps} ariaLabel="Bar chart preview">
+        <Chart.Grid /><Chart.Bar /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    pie: (
+      <Chart.Root {...pieProps} ariaLabel="Pie chart preview">
+        <Chart.Pie valueKey="value" /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    area: (
+      <Chart.Root {...cartesianProps} ariaLabel="Area chart preview">
+        <Chart.Grid /><Chart.Area /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
     bubble: (
-      <BubbleChart {...cartesianProps} ariaLabel="Bubble chart preview" />
+      <Chart.Root {...cartesianProps} ariaLabel="Bubble chart preview">
+        <Chart.Grid /><Chart.Bubble /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    "box-plot": (
+      <Chart.Root {...cartesianProps} ariaLabel="Box plot chart preview">
+        <Chart.Grid /><Chart.BoxPlot /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
     ),
     candlestick: (
-      <CandlestickChart
-        {...cartesianProps}
+      <Chart.Root
+        data={candlestickData}
+        xKey="x"
+        yKey="high"
         ariaLabel="Candlestick chart preview"
-      />
+      >
+        <Chart.Grid /><Chart.Candlestick /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
     ),
-    donut: <DonutChart {...pieProps} ariaLabel="Donut chart preview" />,
+    donut: (
+      <Chart.Root {...pieProps} ariaLabel="Donut chart preview">
+        <Chart.Donut valueKey="value" /><Chart.Tooltip />
+      </Chart.Root>
+    ),
     funnel: (
-      <FunnelChart {...cartesianProps} ariaLabel="Funnel chart preview" />
+      <Chart.Root {...cartesianProps} ariaLabel="Funnel chart preview">
+        <Chart.Grid /><Chart.Bar /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
     ),
-    gauge: <GaugeChart {...pieProps} ariaLabel="Gauge chart preview" />,
-    mixed: <MixedChart {...cartesianProps} ariaLabel="Mixed chart preview" />,
-    radar: <RadarChart {...cartesianProps} ariaLabel="Radar chart preview" />,
+    gauge: (
+      <Chart.Root {...pieProps} ariaLabel="Gauge chart preview">
+        <Chart.Gauge valueKey="value" /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    heatmap: (
+      <Chart.Root {...cartesianProps} ariaLabel="Heatmap preview">
+        <Chart.Heatmap />
+      </Chart.Root>
+    ),
+    histogram: (
+      <Chart.Root {...cartesianProps} ariaLabel="Histogram preview">
+        <Chart.Grid /><Chart.Histogram /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    mixed: (
+      <Chart.Root {...cartesianProps} ariaLabel="Mixed chart preview">
+        <Chart.Grid /><Chart.Bar /><Chart.Line /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    radar: (
+      <Chart.Root {...cartesianProps} ariaLabel="Radar chart preview">
+        <Chart.Grid /><Chart.Radar /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
     "radial-bar": (
-      <RadialBarChart {...pieProps} ariaLabel="Radial bar chart preview" />
+      <Chart.Root {...pieProps} ariaLabel="Radial bar chart preview">
+        <Chart.RadialBar valueKey="value" /><Chart.Tooltip />
+      </Chart.Root>
     ),
-    realtime: (
-      <RealtimeChart {...cartesianProps} ariaLabel="Realtime chart preview" />
+    scatter: (
+      <Chart.Root {...cartesianProps} ariaLabel="Scatter chart preview">
+        <Chart.Grid /><Chart.Scatter /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
     ),
     "scatter-plot": (
-      <ScatterPlot {...cartesianProps} ariaLabel="Scatter plot preview" />
+      <Chart.Root {...cartesianProps} ariaLabel="Scatter plot preview">
+        <Chart.Grid /><Chart.Scatter /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
     ),
-    sparkline: <Sparkline {...cartesianProps} ariaLabel="Sparkline preview" />,
+    sparkline: (
+      <Chart.Root {...cartesianProps} ariaLabel="Sparkline preview">
+        <Chart.Line /><Chart.Tooltip />
+      </Chart.Root>
+    ),
     "stacked-bar": (
-      <StackedBarChart
-        {...cartesianProps}
-        ariaLabel="Stacked bar chart preview"
-      />
+      <Chart.Root {...cartesianProps} ariaLabel="Stacked bar chart preview">
+        <Chart.Grid /><Chart.Bar /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    sunburst: (
+      <Chart.Root {...cartesianProps} ariaLabel="Sunburst preview">
+        <Chart.Sunburst />
+      </Chart.Root>
+    ),
+    treemap: (
+      <Chart.Root {...cartesianProps} ariaLabel="Treemap preview">
+        <Chart.Treemap />
+      </Chart.Root>
     ),
     timeline: (
-      <TimelineChart {...cartesianProps} ariaLabel="Timeline chart preview" />
+      <Chart.Root {...cartesianProps} ariaLabel="Timeline chart preview">
+        <Chart.Grid /><Chart.Line /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    "violin-plot": (
+      <Chart.Root {...cartesianProps} ariaLabel="Violin plot chart preview">
+        <Chart.Grid /><Chart.ViolinPlot /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
     ),
   };
 

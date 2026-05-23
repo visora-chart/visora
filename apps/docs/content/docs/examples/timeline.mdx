@@ -1,0 +1,35 @@
+---
+title: Timeline
+description: Chronological events using Chart.Line
+---
+
+Timeline charts show data over time. Use `Chart.Line` with a date/time x-axis.
+
+<ChartPlayground kind="timeline" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { date: "Jan", value: 10 },
+  { date: "Feb", value: 18 },
+  { date: "Mar", value: 14 },
+  { date: "Apr", value: 22 },
+  { date: "May", value: 29 },
+];
+
+export function TimelineChart() {
+  return (
+    <Chart.Root data={data} xKey="date" yKey="value">
+      <Chart.Grid />
+      <Chart.Line />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="timeline" />

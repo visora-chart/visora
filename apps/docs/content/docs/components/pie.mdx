@@ -1,0 +1,36 @@
+---
+title: Chart.Pie
+description: Renders pie slices proportional to values
+---
+
+Shows data as circular slices. Uses `valueKey` instead of x/y keys.
+
+<ChartPlayground kind="pie" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { label: "Search", value: 31 },
+  { label: "Payments", value: 24 },
+  { label: "Email", value: 18 },
+];
+
+export function MyPie() {
+  return (
+    <Chart.Root data={data}>
+      <Chart.Pie valueKey="value" />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `valueKey` | `string` | — | Key for numeric values (required) |
+| `labelKey` | `string` (optional) | — | Key for slice labels |
+| `colors` | `string[]` (optional) | `[]` | Slice color palette |

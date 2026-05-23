@@ -7,50 +7,14 @@ const definitions: Record<ChartKind, ChartDefinition> = {
     supportsPolar: false,
     supportsRealtime: true,
   },
-  "multi-line": {
-    kind: "multi-line",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: true,
-  },
   area: {
     kind: "area",
     supportsCartesian: true,
     supportsPolar: false,
     supportsRealtime: true,
   },
-  "stacked-area": {
-    kind: "stacked-area",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: true,
-  },
-  spline: {
-    kind: "spline",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: true,
-  },
-  "step-line": {
-    kind: "step-line",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: true,
-  },
   bar: {
     kind: "bar",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: false,
-  },
-  "horizontal-bar": {
-    kind: "horizontal-bar",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: false,
-  },
-  "grouped-bar": {
-    kind: "grouped-bar",
     supportsCartesian: true,
     supportsPolar: false,
     supportsRealtime: false,
@@ -67,12 +31,6 @@ const definitions: Record<ChartKind, ChartDefinition> = {
     supportsPolar: false,
     supportsRealtime: true,
   },
-  combo: {
-    kind: "combo",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: true,
-  },
   pie: {
     kind: "pie",
     supportsCartesian: false,
@@ -81,12 +39,6 @@ const definitions: Record<ChartKind, ChartDefinition> = {
   },
   donut: {
     kind: "donut",
-    supportsCartesian: false,
-    supportsPolar: true,
-    supportsRealtime: false,
-  },
-  "polar-area": {
-    kind: "polar-area",
     supportsCartesian: false,
     supportsPolar: true,
     supportsRealtime: false,
@@ -109,8 +61,8 @@ const definitions: Record<ChartKind, ChartDefinition> = {
     supportsPolar: true,
     supportsRealtime: false,
   },
-  scatter: {
-    kind: "scatter",
+  "scatter-plot": {
+    kind: "scatter-plot",
     supportsCartesian: true,
     supportsPolar: false,
     supportsRealtime: true,
@@ -163,20 +115,8 @@ const definitions: Record<ChartKind, ChartDefinition> = {
     supportsPolar: false,
     supportsRealtime: true,
   },
-  ohlc: {
-    kind: "ohlc",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: true,
-  },
   funnel: {
     kind: "funnel",
-    supportsCartesian: false,
-    supportsPolar: false,
-    supportsRealtime: false,
-  },
-  sankey: {
-    kind: "sankey",
     supportsCartesian: false,
     supportsPolar: false,
     supportsRealtime: false,
@@ -187,29 +127,11 @@ const definitions: Record<ChartKind, ChartDefinition> = {
     supportsPolar: false,
     supportsRealtime: true,
   },
-  realtime: {
-    kind: "realtime",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: true,
-  },
   sparkline: {
     kind: "sparkline",
     supportsCartesian: true,
     supportsPolar: false,
     supportsRealtime: true,
-  },
-  streamgraph: {
-    kind: "streamgraph",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: false,
-  },
-  "parallel-coordinates": {
-    kind: "parallel-coordinates",
-    supportsCartesian: true,
-    supportsPolar: false,
-    supportsRealtime: false,
   },
 };
 

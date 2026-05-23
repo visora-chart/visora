@@ -1,0 +1,31 @@
+---
+title: Funnel
+description: Sales funnel / progression chart using Chart.Bar
+---
+
+Funnel charts visualize sequential stages. Use `Chart.Bar` with decreasing values to create a funnel effect.
+
+<ChartPlayground kind="funnel" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { stage: "Visitors", count: 1000 },
+  { stage: "Signups", count: 400 },
+  { stage: "Activated", count: 120 },
+  { stage: "Paid", count: 45 },
+];
+
+export function FunnelChart() {
+  return (
+    <Chart.Root data={data} xKey="stage" yKey="count">
+      <Chart.Bar />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="funnel" />
