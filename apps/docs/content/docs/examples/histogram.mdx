@@ -1,0 +1,24 @@
+---
+title: Histogram example
+description: Example usage of Chart.Histogram
+---
+
+<ChartPlayground kind="histogram" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [...Array(20)].map((_, i) => ({ x: i, y: Math.random() * 100 }));
+
+export function Example() {
+  return (
+    <Chart.Root data={data} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Histogram />
+      <Chart.Axis />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="histogram" />

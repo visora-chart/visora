@@ -26,20 +26,24 @@ export const ChartBoxPlot = <T extends GenericDatum>({
     const pos = q * (s.length - 1);
     const lo = Math.floor(pos);
     const hi = Math.ceil(pos);
-    if (lo === hi || lo < 0 || hi >= s.length) return s[lo] ?? s[hi] ?? 0;
-    return s[lo] + (pos - lo) * (s[hi] - s[lo]);
+    const loVal = s[lo];
+    const hiVal = s[hi];
+    if (lo === hi) return loVal ?? 0;
+    if (lo < 0) return s[0] ?? 0;
+    if (hi >= s.length) return s[s.length - 1] ?? 0;
+    return (loVal ?? 0) + (pos - lo) * ((hiVal ?? 0) - (loVal ?? 0));
   };
 
   const keys = [...groups.keys()];
   const groupSpacing = keys.length > 1
-    ? Math.abs(xScale(Number(groupX.get(keys[1]) ?? 0)) - xScale(Number(groupX.get(keys[0]) ?? 0)))
+    ? Math.abs(xScale(Number(groupX.get(keys[1]!) ?? 0)) - xScale(Number(groupX.get(keys[0]!) ?? 0)))
     : layout.innerWidth;
   const boxW = Math.max(8, groupSpacing * 0.5);
 
   return (
     <g>
       {keys.map((key) => {
-        const vals = groups.get(key)!;
+        const vals = groups.get(key) ?? [];
         const s = sorted(vals);
         if (s.length < 3) return null;
         const q1 = quantile(s, 0.25);
@@ -51,7 +55,7 @@ export const ChartBoxPlot = <T extends GenericDatum>({
         const whiskerLow = Math.max(Math.min(...vals), lowerFence);
         const whiskerHigh = Math.min(Math.max(...vals), upperFence);
         const outliers = vals.filter((v) => v < lowerFence || v > upperFence);
-        const cx = xScale(Number(groupX.get(key)));
+        const cx = xScale(Number(groupX.get(key) ?? 0));
         const yQ1 = layout.innerHeight - yScale(q1);
         const yMed = layout.innerHeight - yScale(med);
         const yQ3 = layout.innerHeight - yScale(q3);

@@ -1,0 +1,26 @@
+---
+title: Donut chart example
+description: Example usage of Chart.Donut
+---
+
+<ChartPlayground kind="donut" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { label: "Search", value: 31 },
+  { label: "Payments", value: 24 },
+  { label: "Email", value: 18 },
+];
+
+export function Example() {
+  return (
+    <Chart.Root data={data}>
+      <Chart.Donut valueKey="value" labelKey="label" />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="donut" />

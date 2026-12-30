@@ -109,9 +109,13 @@ For a donut:
 | `Chart.Grid` | Cartesian grid lines |
 | `Chart.Axis` | X and Y axis |
 | `Chart.Line` | Line series |
+| `Chart.StepLine` | Step line series |
+| `Chart.Spline` | Smooth spline series |
 | `Chart.Area` | Filled area series |
 | `Chart.Bar` | Vertical bars |
+| `Chart.HorizontalBar` | Horizontal bars |
 | `Chart.StackedBar` | Stacked bars (requires `seriesKeys` + `xKey`) |
+| `Chart.StackedArea` | Stacked areas (requires `seriesKeys` + `xKey`) |
 | `Chart.Scatter` | Scatter dots |
 | `Chart.Bubble` | Sized bubbles |
 | `Chart.Pie` | Pie slices (`valueKey`) |
@@ -125,6 +129,8 @@ For a donut:
 | `Chart.Heatmap` | Intensity grid |
 | `Chart.Treemap` | Proportion rectangles |
 | `Chart.Sunburst` | Multi-ring arcs |
+| `Chart.Candlestick` | OHLC candlesticks |
+| `Chart.Mixed` | Bars + lines |
 | `Chart.Tooltip` | Interactive tooltip |
 | `Chart.Legend` | Series legend |
 
@@ -187,8 +193,9 @@ You can use `@visora/core` for chart math and render SVG manually in any project
 For theme tokens as CSS custom properties:
 
 ```ts
-import { generateCssVariables } from "@visora/tokens";
+import { lightTokens, tokenToCssVars, tokensToCss } from "@visora/tokens";
 
-const css = generateCssVariables(lightTokens);
-// "--visora-bg: #ffffff; --visora-fg: #1a1a2e; ..."
+const cssVars = tokenToCssVars(lightTokens);
+const css = tokensToCss(lightTokens);
+// "--visora-bg: #f7f8f4; --visora-fg: #1f2d2f; ..."
 ```

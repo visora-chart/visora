@@ -14,20 +14,24 @@ type ChartKind =
   | "box-plot"
   | "candlestick"
   | "donut"
-  | "funnel"
   | "gauge"
   | "heatmap"
   | "histogram"
   | "mixed"
   | "radar"
   | "radial-bar"
-  | "scatter-plot"
-  | "sparkline"
   | "stacked-bar"
   | "sunburst"
-  | "timeline"
   | "treemap"
-  | "violin-plot";
+  | "violin-plot"
+  | "horizontal-bar"
+  | "stacked-area"
+  | "spline"
+  | "step-line"
+  | "grid"
+  | "axis"
+  | "tooltip"
+  | "legend";
 
 type ChartPlaygroundProps = {
   kind: ChartKind;
@@ -156,20 +160,24 @@ function kindToPrimitive(kind: ChartKind): string {
     "box-plot": "BoxPlot",
     candlestick: "Candlestick",
     donut: "Donut",
-    funnel: "Bar",
     gauge: "Gauge",
     heatmap: "Heatmap",
     histogram: "Histogram",
     mixed: "Mixed",
     radar: "Radar",
     "radial-bar": "RadialBar",
-    "scatter-plot": "Scatter",
-    sparkline: "Line",
     "stacked-bar": "StackedBar",
     sunburst: "Sunburst",
-    timeline: "Line",
     treemap: "Treemap",
     "violin-plot": "ViolinPlot",
+    "horizontal-bar": "HorizontalBar",
+    "stacked-area": "StackedArea",
+    "spline": "Spline",
+    "step-line": "StepLine",
+    "grid": "Grid",
+    "axis": "Axis",
+    "tooltip": "Tooltip",
+    "legend": "Legend",
   };
   return map[kind] ?? "Line";
 }
@@ -239,7 +247,7 @@ export function ChartPlayground({ kind }: ChartPlaygroundProps) {
   const [xKey, setXKey] = useState("x");
   const [yKey, setYKey] = useState(kind === "candlestick" ? "high" : "y");
   const [color, setColor] = useState("");
-  const [width, setWidth] = useState("360");
+  const [width, setWidth] = useState("");
   const [height, setHeight] = useState("260");
   const [ariaLabel, setAriaLabel] = useState(`${kind} chart preview`);
   const [rawData, setRawData] = useState(
@@ -299,7 +307,7 @@ export function ChartPlayground({ kind }: ChartPlaygroundProps) {
     const baseProps = {
       data: d,
       ariaLabel,
-      width: Number(width) || 360,
+      width: Number(width) || undefined,
       height: Number(height) || 260,
     } as const;
 
@@ -326,18 +334,22 @@ export function ChartPlayground({ kind }: ChartPlaygroundProps) {
     return (
       <Chart.Root data={baseProps.data} ariaLabel={baseProps.ariaLabel} width={baseProps.width} height={baseProps.height} xKey={xKey} yKey={yKey} color={color || undefined}>
         <Chart.Grid />
-        {kind === "line" && <Chart.Line />}
+        {(kind === "line" || kind === "grid" || kind === "axis" || kind === "tooltip" || kind === "legend") && <Chart.Line />}
         {kind === "area" && <Chart.Area />}
         {kind === "bar" && <Chart.Bar />}
         {kind === "scatter" && <Chart.Scatter />}
-        {kind === "scatter-plot" && <Chart.Scatter />}
         {kind === "bubble" && <Chart.Bubble />}
         {kind === "box-plot" && <Chart.BoxPlot />}
         {kind === "violin-plot" && <Chart.ViolinPlot />}
+        {kind === "horizontal-bar" && <Chart.HorizontalBar />}
+        {kind === "stacked-area" && (
+          <Chart.StackedArea seriesKeys={tryParseJSON<string[]>(seriesKeys) ?? ["x", "y"]} xKey={xKey} />
+        )}
+        {kind === "spline" && <Chart.Spline />}
+        {kind === "step-line" && <Chart.StepLine />}
         {kind === "histogram" && <Chart.Histogram />}
         {kind === "heatmap" && <Chart.Heatmap />}
         {kind === "radar" && <Chart.Radar />}
-        {kind === "funnel" && <Chart.Bar />}
         {kind === "candlestick" && (
           <Chart.Candlestick
             openKey={(openKey || "open") as keyof DataRecord}
@@ -348,7 +360,6 @@ export function ChartPlayground({ kind }: ChartPlaygroundProps) {
             bearishColor={bearishColor || "#ef4444"}
           />
         )}
-        {(kind === "sparkline" || kind === "timeline") && <Chart.Line />}
         {kind === "stacked-bar" && (
           <Chart.StackedBar
             seriesKeys={tryParseJSON<string[]>(seriesKeys) ?? ["x", "y"]}
@@ -362,8 +373,9 @@ export function ChartPlayground({ kind }: ChartPlaygroundProps) {
             <Chart.Line />
           </>
         )}
-        {kind === "mixed" || kind === "bubble" || kind === "scatter" || kind === "scatter-plot" || kind === "histogram" ? null : <Chart.Axis />}
-        {kind !== "box-plot" && kind !== "violin-plot" && kind !== "bubble" && kind !== "scatter" && kind !== "scatter-plot" && kind !== "histogram" && <Chart.Tooltip />}
+        {kind === "mixed" || kind === "bubble" || kind === "scatter" || kind === "histogram" ? null : <Chart.Axis />}
+        {kind !== "box-plot" && kind !== "violin-plot" && kind !== "bubble" && kind !== "scatter" && kind !== "histogram" && kind !== "legend" && <Chart.Tooltip />}
+        {kind === "legend" && <Chart.Legend labels={["Revenue"]} />}
       </Chart.Root>
     );
   };
@@ -371,8 +383,8 @@ export function ChartPlayground({ kind }: ChartPlaygroundProps) {
   const primitiveLines = formatPropLines(kind, primitiveState, []);
 
   const codeString = isPieFamily(kind)
-    ? `<Chart.Root\n  data={${rawData.replace(/\n/g, "\n  ")}}\n  width={${Number(width) || 360}}\n  height={${Number(height) || 260}}\n>\n  <Chart.${kindToPrimitive(kind)}${primitiveLines ? `\n${primitiveLines}\n` : " "}/>\n  <Chart.Tooltip />\n</Chart.Root>`
-    : `<Chart.Root\n  data={${rawData.replace(/\n/g, "\n  ")}}\n  xKey="${xKey}"\n  yKey="${yKey}"${color ? `\n  color="${color}"` : ""}\n  width={${Number(width) || 360}}\n  height={${Number(height) || 260}}\n>\n  <Chart.Grid />\n  <Chart.${kindToPrimitive(kind)}${primitiveLines ? `\n${primitiveLines}\n` : " "}/>\n  <Chart.Axis />\n  <Chart.Tooltip />\n</Chart.Root>`;
+    ? `<Chart.Root\n  data={${rawData.replace(/\n/g, "\n  ")}}\n${Number(width) ? `  width={${Number(width)}}\n` : ""}  height={${Number(height) || 260}}\n>\n  <Chart.${kindToPrimitive(kind)}${primitiveLines ? `\n${primitiveLines}\n` : " "}/>\n  <Chart.Tooltip />\n</Chart.Root>`
+    : `<Chart.Root\n  data={${rawData.replace(/\n/g, "\n  ")}}\n  xKey="${xKey}"\n  yKey="${yKey}"${color ? `\n  color="${color}"` : ""}\n${Number(width) ? `  width={${Number(width)}}\n` : ""}  height={${Number(height) || 260}}\n>\n  <Chart.Grid />\n  <Chart.${kindToPrimitive(kind)}${primitiveLines ? `\n${primitiveLines}\n` : " "}/>\n  <Chart.Axis />\n  <Chart.Tooltip />\n</Chart.Root>`;
 
   const rootProps = isPieFamily(kind) ? (
     <>

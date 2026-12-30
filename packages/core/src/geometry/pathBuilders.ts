@@ -6,12 +6,12 @@ import {
   type CurveFactory,
   curveMonotoneX,
 } from "d3-shape";
-import type { ScaleLinear } from "d3-scale";
+import type { ScaleLinear, ScaleTime } from "d3-scale";
 import type { SeriesPoint } from "../types/chart";
 
 export const buildLinePath = (
   points: readonly SeriesPoint[],
-  xScale: ScaleLinear<number, number>,
+  xScale: ScaleLinear<number, number> | ScaleTime<number, number>,
   yScale: ScaleLinear<number, number>,
   curve: CurveFactory = curveMonotoneX,
 ): string =>
@@ -22,7 +22,7 @@ export const buildLinePath = (
 
 export const buildAreaPath = (
   points: readonly SeriesPoint[],
-  xScale: ScaleLinear<number, number>,
+  xScale: ScaleLinear<number, number> | ScaleTime<number, number>,
   yScale: ScaleLinear<number, number>,
   baseline: number,
 ): string =>

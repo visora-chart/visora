@@ -1,0 +1,26 @@
+---
+title: Sunburst example
+description: Example usage of Chart.Sunburst
+---
+
+<ChartPlayground kind="sunburst" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { category: "A", value: 30 },
+  { category: "B", value: 25 },
+  { category: "C", value: 20 },
+];
+
+export function Example() {
+  return (
+    <Chart.Root data={data} yKey="value">
+      <Chart.Sunburst />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="sunburst" />

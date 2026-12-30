@@ -22,7 +22,7 @@ export const ChartViolinPlot = <T extends GenericDatum>({
 
   const keys = [...groups.keys()];
   const groupSpacing = keys.length > 1
-    ? Math.abs(xScale(Number(groupX.get(keys[1]) ?? 0)) - xScale(Number(groupX.get(keys[0]) ?? 0)))
+    ? Math.abs(xScale(Number(groupX.get(keys[1]!) ?? 0)) - xScale(Number(groupX.get(keys[0]!) ?? 0)))
     : layout.innerWidth;
   const halfW = Math.max(6, groupSpacing * 0.35);
 
@@ -30,7 +30,7 @@ export const ChartViolinPlot = <T extends GenericDatum>({
   const kde = (vals: number[], points: number[]) => {
     const n = vals.length;
     const sortedVals = [...vals].sort((a, b) => a - b);
-    const iqr = sortedVals[Math.floor(0.75 * n)] - sortedVals[Math.floor(0.25 * n)];
+    const iqr = (sortedVals[Math.floor(0.75 * n)] ?? 0) - (sortedVals[Math.floor(0.25 * n)] ?? 0);
     const h = 0.9 * Math.min(Math.sqrt(
       vals.reduce((s, v) => s + (v - vals.reduce((a, b) => a + b, 0) / n) ** 2, 0) / (n - 1),
     ), iqr / 1.34) * Math.pow(n, -0.2);
@@ -45,7 +45,7 @@ export const ChartViolinPlot = <T extends GenericDatum>({
     <g>
       {keys.map((key) => {
         const vals = groups.get(key)!;
-        const cx = xScale(Number(groupX.get(key)));
+        const cx = xScale(Number(groupX.get(key) ?? 0));
         const domainMin = Math.min(...vals);
         const domainMax = Math.max(...vals);
         const steps = 32;
@@ -72,8 +72,8 @@ export const ChartViolinPlot = <T extends GenericDatum>({
               stroke={fill}
               strokeWidth={1.5}
             />
-            <line x1={cx - halfW * 0.3} y1={dPath[0].y} x2={cx + halfW * 0.3} y2={dPath[0].y} stroke={fill} strokeWidth={1} opacity={0.5} />
-            <line x1={cx - halfW * 0.3} y1={dPath[dPath.length - 1].y} x2={cx + halfW * 0.3} y2={dPath[dPath.length - 1].y} stroke={fill} strokeWidth={1} opacity={0.5} />
+            <line x1={cx - halfW * 0.3} y1={dPath[0]!.y} x2={cx + halfW * 0.3} y2={dPath[0]!.y} stroke={fill} strokeWidth={1} opacity={0.5} />
+            <line x1={cx - halfW * 0.3} y1={dPath[dPath.length - 1]!.y} x2={cx + halfW * 0.3} y2={dPath[dPath.length - 1]!.y} stroke={fill} strokeWidth={1} opacity={0.5} />
           </g>
         );
       })}

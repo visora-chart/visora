@@ -10,14 +10,15 @@ export const ChartGauge = <T extends GenericDatum>({
   labelKey?: string;
   color?: string;
 }) => {
-  const { data, color: defaultColor } = useChartContext<T>();
+  const { data, layout, color: defaultColor } = useChartContext<T>();
+  const cx = layout.innerWidth / 2;
+  const cy = layout.innerHeight * 0.55;
+  const r = Math.max(40, Math.min(layout.innerWidth, layout.innerHeight) * 0.35);
   const val = Number(data[0]?.[valueKey]) || 0;
   const max = Math.max(1, ...data.map((d) => Number(d[valueKey]) || 0));
   const ratio = Math.min(1, val / max);
   const label = labelKey ? String(data[0]?.[labelKey] ?? "") : "";
-  const cx = 100;
-  const cy = 120;
-  const r = 80;
+
   const valueEnd = Math.PI - Math.PI * ratio;
   const arcGen = (start: number, end: number) => {
     const sx = cx + Math.cos(start) * r;

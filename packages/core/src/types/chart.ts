@@ -26,10 +26,7 @@ export type ChartKind =
   | "heatmap"
   | "treemap"
   | "sunburst"
-  | "candlestick"
-  | "funnel"
-  | "timeline"
-  | "sparkline";
+  | "candlestick";
 
 export type Domain = [number, number] | [Date, Date] | readonly string[];
 

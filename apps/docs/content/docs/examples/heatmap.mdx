@@ -1,0 +1,27 @@
+---
+title: Heatmap example
+description: Example usage of Chart.Heatmap
+---
+
+<ChartPlayground kind="heatmap" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { x: 0, y: 0, value: 10 },
+  { x: 0, y: 1, value: 20 },
+  { x: 1, y: 0, value: 30 },
+  { x: 1, y: 1, value: 40 },
+];
+
+export function Example() {
+  return (
+    <Chart.Root data={data} xKey="x" yKey="y">
+      <Chart.Heatmap />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="heatmap" />

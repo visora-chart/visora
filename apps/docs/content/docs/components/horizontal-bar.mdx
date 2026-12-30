@@ -1,0 +1,31 @@
+---
+title: Chart.HorizontalBar
+description: Renders horizontal bar marks
+---
+
+Draws horizontal bars for each data point. Reads x/y scales from Chart.Root.
+
+<ChartPlayground kind="horizontal-bar" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+export function MyHorizontalBar() {
+  return (
+    <Chart.Root data={[{ x: "A", y: 30 }, { x: "B", y: 45 }, { x: "C", y: 22 }]} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.HorizontalBar />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string` (optional) | inherited from Root | Bar fill color |

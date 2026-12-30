@@ -8,8 +8,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Visora Docs",
-  description: "Documentation for the Visora charting ecosystem.",
+  title: {
+    default: "Visora Docs",
+    template: "%s | Visora Docs",
+  },
+  description:
+    "Documentation for the Visora charting ecosystem: React components, design tokens, and theming.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),

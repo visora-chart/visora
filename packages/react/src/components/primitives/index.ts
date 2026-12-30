@@ -21,3 +21,8 @@ export { ChartSunburst } from "./ChartSunburst";
 export { ChartCandlestick } from "./ChartCandlestick";
 export { ChartTooltip } from "./ChartTooltip";
 export { ChartLegend } from "./ChartLegend";
+
+export { ChartStepLine } from "./ChartStepLine";
+export { ChartSpline } from "./ChartSpline";
+export { ChartHorizontalBar } from "./ChartHorizontalBar";
+export { ChartStackedArea } from "./ChartStackedArea";

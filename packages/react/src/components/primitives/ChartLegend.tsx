@@ -1,7 +1,13 @@
 import { type ReactNode } from "react";
 import { useChartContext } from "../../context/ChartContext";
 
-export const ChartLegend = ({ labels }: { labels: readonly string[] }) => {
+export const ChartLegend = ({
+  labels,
+  colors = [],
+}: {
+  labels: readonly string[];
+  colors?: readonly string[];
+}) => {
   const { theme, color } = useChartContext();
 
   return (
@@ -14,7 +20,7 @@ export const ChartLegend = ({ labels }: { labels: readonly string[] }) => {
           color: theme.tokens.colors.muted,
         }}
       >
-        {labels.map((label) => (
+        {labels.map((label, index) => (
           <span
             key={label}
             style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
@@ -24,7 +30,7 @@ export const ChartLegend = ({ labels }: { labels: readonly string[] }) => {
                 width: 10,
                 height: 10,
                 borderRadius: 999,
-                background: color,
+                background: colors[index] ?? color,
                 display: "inline-block",
               }}
             />

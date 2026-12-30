@@ -5,6 +5,8 @@ description: Container component that provides data context, scales, and layout
 
 The `Chart.Root` component is the top-level container for all chart primitives. It establishes the data context, computes scales from the provided `data`, `xKey`, and `yKey` props, and passes layout and theme information down to child components such as `Chart.Grid`, `Chart.Line`, `Chart.Axis`, and `Chart.Tooltip`.
 
+<ChartPlayground kind="line" />
+
 ## Example
 
 ```tsx
@@ -36,3 +38,4 @@ export function MyChart() {
 | `ariaLabel` | `string` (optional) | `"Chart"` | Accessible label for the SVG |
 | `color` | `string` (optional) | — | Default series color |
 | `theme` | `VisoraTheme` (optional) | `lightTheme` | Theme object |
+| `xScaleType` | `"linear" \| "time"` (optional) | `"linear"` | X-axis scale type |

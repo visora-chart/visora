@@ -1,4 +1,36 @@
 {
   "title": "Examples",
-  "pages": ["candlestick", "funnel", "sparkline", "timeline"]
+  "pages": [
+    "index",
+    "area",
+    "axis",
+    "bar",
+    "box-plot",
+    "bubble",
+    "candlestick",
+    "donut",
+    "funnel",
+    "gauge",
+    "grid",
+    "heatmap",
+    "histogram",
+    "horizontal-bar",
+    "legend",
+    "line",
+    "mixed",
+    "pie",
+    "radar",
+    "radial-bar",
+    "scatter",
+    "sparkline",
+    "spline",
+    "stacked-area",
+    "stacked-bar",
+    "step-line",
+    "sunburst",
+    "timeline",
+    "tooltip",
+    "treemap",
+    "violin-plot"
+  ]
 }

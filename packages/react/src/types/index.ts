@@ -13,6 +13,7 @@ export type BaseChartProps<T extends Record<string, unknown>> = {
   ariaLabel?: string;
   color?: string;
   theme?: VisoraTheme;
+  xScaleType?: "linear" | "time";
   children?: ReactNode;
 };
 

@@ -17,5 +17,17 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests"
-  }
+  },
+  "description": "Design tokens and semantic scales",
+  "license": "MIT",
+  "author": "Muhammad Zulfan Wahyudin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/visora-chart/visora.git"
+  },
+  "keywords": [
+    "design-tokens",
+    "css-variables"
+  ],
+  "sideEffects": false
 }

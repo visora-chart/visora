@@ -55,7 +55,7 @@ Pass a custom `theme` prop to any high-level chart:
 
 ```tsx
 import { createTheme } from "@visora/themes";
-import { LineChart } from "@visora/react";
+import { Chart } from "@visora/react";
 
 const myTheme = createTheme("light", {
   colors: {
@@ -64,7 +64,10 @@ const myTheme = createTheme("light", {
   },
 });
 
-<LineChart data={data} xKey="x" yKey="y" theme={myTheme} />
+<Chart.Root data={data} xKey="x" yKey="y" theme={myTheme}>
+  <Chart.Line />
+  <Chart.Axis />
+</Chart.Root>
 ```
 
 ## ThemeProvider API

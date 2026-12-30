@@ -10,14 +10,15 @@ export const ChartRadialBar = <T extends GenericDatum>({
   labelKey?: string;
   colors?: string[];
 }) => {
-  const { data, color: defaultColor } = useChartContext<T>();
+  const { data, layout, color: defaultColor } = useChartContext<T>();
   const max = Math.max(1, ...data.map((d) => Number(d[valueKey]) || 0));
-  const cx = 100;
-  const cy = 100;
+  const cx = layout.innerWidth / 2;
+  const cy = layout.innerHeight / 2;
   return (
     <g transform={`translate(${cx},${cy})`}>
       {data.slice(0, 8).map((d, i) => {
-        const r = 20 + i * 18;
+        const baseR = Math.max(12, Math.min(layout.innerWidth, layout.innerHeight) / 2 / Math.max(4, data.length + 1));
+        const r = baseR * (i + 1);
         const val = Number(d[valueKey]) || 0;
         const ratio = val / max;
         const endAngle = -Math.PI / 2 + Math.PI * 2 * ratio;

@@ -27,10 +27,13 @@ const brandTheme = createTheme("light", {
 
 ## Using a Custom Theme
 
-Pass it to `<ChartRoot>` or any high-level chart component:
+Pass it to `Chart.Root`:
 
 ```tsx
-<LineChart data={data} xKey="x" yKey="y" theme={brandTheme} />
+<Chart.Root data={data} xKey="x" yKey="y" theme={brandTheme}>
+  <Chart.Line />
+  <Chart.Axis />
+</Chart.Root>
 ```
 
 ## Using with CSS Variables

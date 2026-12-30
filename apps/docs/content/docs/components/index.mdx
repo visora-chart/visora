@@ -1,0 +1,64 @@
+---
+title: Components
+description: All chart primitives in the Visora compound API
+---
+
+Every chart in Visora is built by composing primitives inside `Chart.Root`. Each primitive reads from the shared chart context and renders one visual layer.
+
+## Cartesian
+
+| Component | Description |
+|-----------|-------------|
+| `Chart.Line` | Line series |
+| `Chart.Area` | Filled area series |
+| `Chart.Bar` | Vertical bars |
+| `Chart.HorizontalBar` | Horizontal bars |
+| `Chart.StackedBar` | Stacked bars |
+| `Chart.StackedArea` | Stacked areas |
+| `Chart.Scatter` | Scatter dots |
+| `Chart.Bubble` | Sized bubbles |
+| `Chart.Histogram` | Binned frequency bars |
+| `Chart.StepLine` | Step line series |
+| `Chart.Spline` | Smooth spline series |
+
+## Polar
+
+| Component | Description |
+|-----------|-------------|
+| `Chart.Pie` | Pie slices |
+| `Chart.Donut` | Donut rings |
+| `Chart.RadialBar` | Radial bars |
+| `Chart.Gauge` | Gauge dial |
+| `Chart.Radar` | Radar polygon |
+
+## Statistical
+
+| Component | Description |
+|-----------|-------------|
+| `Chart.BoxPlot` | Statistical box + whiskers |
+| `Chart.ViolinPlot` | KDE density shape |
+
+## Specialized
+
+| Component | Description |
+|-----------|-------------|
+| `Chart.Heatmap` | Intensity grid |
+| `Chart.Treemap` | Proportion rectangles |
+| `Chart.Sunburst` | Multi-ring arcs |
+| `Chart.Candlestick` | OHLC candlesticks |
+| `Chart.Mixed` | Bars + lines together |
+
+## Overlay
+
+| Component | Description |
+|-----------|-------------|
+| `Chart.Grid` | Cartesian grid lines |
+| `Chart.Axis` | X and Y axis |
+| `Chart.Tooltip` | Interactive tooltip |
+| `Chart.Legend` | Series legend |
+
+## Container
+
+| Component | Description |
+|-----------|-------------|
+| `Chart.Root` | Container, scales, and layout |

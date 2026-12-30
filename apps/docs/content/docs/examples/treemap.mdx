@@ -1,0 +1,26 @@
+---
+title: Treemap example
+description: Example usage of Chart.Treemap
+---
+
+<ChartPlayground kind="treemap" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { name: "A", value: 40 },
+  { name: "B", value: 25 },
+  { name: "C", value: 20 },
+];
+
+export function Example() {
+  return (
+    <Chart.Root data={data} yKey="value">
+      <Chart.Treemap />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="treemap" />

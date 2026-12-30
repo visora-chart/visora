@@ -1,18 +1,63 @@
 ---
 title: API Reference
-description: Workspace package map
+description: Package map and public exports
 ---
 
 ## Packages
 
-- @visora/react
-- @visora/core
-- @visora/animations
-- @visora/themes
-- @visora/tokens
-- @visora/hooks
-- @visora/utils
+### @visora/react
 
-## Notes
+Compound chart components and theming.
 
-This documentation site is powered by Fumadocs and generated from MDX in `content/docs`.
+- `Chart` — namespace of all chart primitives
+- `Chart.Root` — container, scales, and layout
+- `ThemeProvider`, `useTheme`
+
+### @visora/core
+
+Framework-agnostic chart math.
+
+- `normalizeSeries`
+- `computeLayout`
+- `computeLinearScale`, `computeTimeScale`
+- `computeDomain`
+- `computeTicks`
+- `buildAreaPath`
+- `calculateTooltipPosition`
+
+### @visora/themes
+
+Theme creation and CSS helpers.
+
+- `createTheme`, `lightTheme`, `darkTheme`
+- `themeToCss`
+
+### @visora/tokens
+
+Design tokens and CSS variable helpers.
+
+- `lightTokens`, `darkTokens`
+- `tokenToCssVars`, `tokensToCss`
+- `lightCss`, `darkCss`, `fullCss`
+
+### @visora/animations
+
+Motion presets.
+
+- `fadeUpPreset`, `staggerChildren`, `withReducedMotion`
+
+### @visora/hooks
+
+Shared React hooks.
+
+- `useReducedMotionPreference`, `useResizeObserver`, `useRafValue`
+
+### @visora/utils
+
+Utility helpers.
+
+- `clamp`, `isNumber`, `uniqueBy`, `defined`
+
+## Chart Coverage
+
+<ChartCoverageTable />

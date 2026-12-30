@@ -1,0 +1,26 @@
+---
+title: Radar chart example
+description: Example usage of Chart.Radar
+---
+
+<ChartPlayground kind="radar" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { metric: "Speed", score: 85 },
+  { metric: "Strength", score: 70 },
+  { metric: "Agility", score: 90 },
+];
+
+export function Example() {
+  return (
+    <Chart.Root data={data} xKey="metric" yKey="score">
+      <Chart.Radar />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="radar" />

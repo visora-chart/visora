@@ -36,5 +36,18 @@
     "d3-time": "^3.1.0",
     "d3-time-format": "^4.1.0",
     "d3-zoom": "^3.0.0"
-  }
+  },
+  "description": "Framework-agnostic chart engine and math",
+  "license": "MIT",
+  "author": "Muhammad Zulfan Wahyudin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/visora-chart/visora.git"
+  },
+  "keywords": [
+    "charts",
+    "d3",
+    "visualization"
+  ],
+  "sideEffects": false
 }

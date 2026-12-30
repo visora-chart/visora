@@ -19,20 +19,24 @@ type ChartKind =
   | "box-plot"
   | "candlestick"
   | "donut"
-  | "funnel"
   | "gauge"
   | "heatmap"
   | "histogram"
   | "mixed"
   | "radar"
   | "radial-bar"
-  | "scatter-plot"
-  | "sparkline"
   | "stacked-bar"
   | "sunburst"
-  | "timeline"
   | "treemap"
-  | "violin-plot";
+  | "violin-plot"
+  | "horizontal-bar"
+  | "stacked-area"
+  | "spline"
+  | "step-line"
+  | "grid"
+  | "axis"
+  | "tooltip"
+  | "legend";
 
 type ChartPreviewProps = {
   kind: ChartKind;
@@ -82,7 +86,6 @@ const tableRows: Record<ChartKind, PropsRow[]> = {
   "box-plot": generated.propsByType.CartesianProps,
   candlestick: generated.propsByType.CartesianProps,
   donut: generated.propsByType.PieProps,
-  funnel: generated.propsByType.CartesianProps,
   gauge: generated.propsByType.PieProps,
   heatmap: generated.propsByType.CartesianProps,
   histogram: generated.propsByType.CartesianProps,
@@ -90,13 +93,18 @@ const tableRows: Record<ChartKind, PropsRow[]> = {
   radar: generated.propsByType.CartesianProps,
   "radial-bar": generated.propsByType.PieProps,
   scatter: generated.propsByType.CartesianProps,
-  "scatter-plot": generated.propsByType.CartesianProps,
-  sparkline: generated.propsByType.CartesianProps,
   "stacked-bar": generated.propsByType.CartesianProps,
   sunburst: generated.propsByType.CartesianProps,
-  timeline: generated.propsByType.CartesianProps,
   treemap: generated.propsByType.CartesianProps,
   "violin-plot": generated.propsByType.CartesianProps,
+  "horizontal-bar": generated.propsByType.CartesianProps,
+  "stacked-area": generated.propsByType.CartesianProps,
+  "spline": generated.propsByType.CartesianProps,
+  "step-line": generated.propsByType.CartesianProps,
+  "grid": generated.propsByType.CartesianProps,
+  "axis": generated.propsByType.CartesianProps,
+  "tooltip": generated.propsByType.CartesianProps,
+  "legend": generated.propsByType.CartesianProps,
 };
 
 const PreviewShell = ({ children }: { children: ReactNode }) => (
@@ -167,11 +175,6 @@ export function ChartPreview({ kind }: ChartPreviewProps) {
         <Chart.Donut valueKey="value" /><Chart.Tooltip />
       </Chart.Root>
     ),
-    funnel: (
-      <Chart.Root {...cartesianProps} ariaLabel="Funnel chart preview">
-        <Chart.Grid /><Chart.Bar /><Chart.Axis /><Chart.Tooltip />
-      </Chart.Root>
-    ),
     gauge: (
       <Chart.Root {...pieProps} ariaLabel="Gauge chart preview">
         <Chart.Gauge valueKey="value" /><Chart.Tooltip />
@@ -207,16 +210,6 @@ export function ChartPreview({ kind }: ChartPreviewProps) {
         <Chart.Grid /><Chart.Scatter /><Chart.Axis /><Chart.Tooltip />
       </Chart.Root>
     ),
-    "scatter-plot": (
-      <Chart.Root {...cartesianProps} ariaLabel="Scatter plot preview">
-        <Chart.Grid /><Chart.Scatter /><Chart.Axis /><Chart.Tooltip />
-      </Chart.Root>
-    ),
-    sparkline: (
-      <Chart.Root {...cartesianProps} ariaLabel="Sparkline preview">
-        <Chart.Line /><Chart.Tooltip />
-      </Chart.Root>
-    ),
     "stacked-bar": (
       <Chart.Root {...cartesianProps} ariaLabel="Stacked bar chart preview">
         <Chart.Grid /><Chart.Bar /><Chart.Axis /><Chart.Tooltip />
@@ -232,14 +225,49 @@ export function ChartPreview({ kind }: ChartPreviewProps) {
         <Chart.Treemap />
       </Chart.Root>
     ),
-    timeline: (
-      <Chart.Root {...cartesianProps} ariaLabel="Timeline chart preview">
-        <Chart.Grid /><Chart.Line /><Chart.Axis /><Chart.Tooltip />
-      </Chart.Root>
-    ),
     "violin-plot": (
       <Chart.Root {...cartesianProps} ariaLabel="Violin plot chart preview">
         <Chart.Grid /><Chart.ViolinPlot /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    "horizontal-bar": (
+      <Chart.Root {...cartesianProps} ariaLabel="Horizontal bar chart preview">
+        <Chart.Grid /><Chart.HorizontalBar /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    "stacked-area": (
+      <Chart.Root data={cartesianData} xKey="x" yKey="y" ariaLabel="Stacked area chart preview">
+        <Chart.StackedArea seriesKeys={["x", "y"]} xKey="x" /><Chart.Axis />
+      </Chart.Root>
+    ),
+    "spline": (
+      <Chart.Root {...cartesianProps} ariaLabel="Spline chart preview">
+        <Chart.Grid /><Chart.Spline /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    "step-line": (
+      <Chart.Root {...cartesianProps} ariaLabel="Step line chart preview">
+        <Chart.Grid /><Chart.StepLine /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    "grid": (
+      <Chart.Root {...cartesianProps} ariaLabel="Grid preview">
+        <Chart.Grid /><Chart.Line /><Chart.Axis />
+      </Chart.Root>
+    ),
+    "axis": (
+      <Chart.Root {...cartesianProps} ariaLabel="Axis preview">
+        <Chart.Line /><Chart.Axis />
+      </Chart.Root>
+    ),
+    "tooltip": (
+      <Chart.Root {...cartesianProps} ariaLabel="Tooltip preview">
+        <Chart.Grid /><Chart.Line /><Chart.Axis /><Chart.Tooltip />
+      </Chart.Root>
+    ),
+    "legend": (
+      <Chart.Root {...cartesianProps} ariaLabel="Legend preview">
+        <Chart.Line /><Chart.Legend labels={["Revenue"]} />
       </Chart.Root>
     ),
   };

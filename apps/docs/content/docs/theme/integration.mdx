@@ -68,7 +68,9 @@ Use the `@theme` directive to map Visora CSS variables to Tailwind utilities:
 
 ```css
 @import "tailwindcss";
-@import "@visora/tokens/globals.css";
+
+/* Visora tokens are injected at runtime by ThemeProvider,
+   or paste the output of fullCss from @visora/tokens. */
 
 @theme {
   --color-visora-bg: var(--visora-bg);

@@ -1,0 +1,26 @@
+---
+title: Stacked area chart example
+description: Example usage of Chart.StackedArea
+---
+
+<ChartPlayground kind="stacked-area" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { month: "Jan", sales: 30, marketing: 20 },
+  { month: "Feb", sales: 40, marketing: 25 },
+];
+
+export function Example() {
+  return (
+    <Chart.Root data={data} xKey="month" yKey="sales" height={300}>
+      <Chart.StackedArea seriesKeys={["sales", "marketing"]} xKey="month" />
+      <Chart.Axis />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="stacked-area" />

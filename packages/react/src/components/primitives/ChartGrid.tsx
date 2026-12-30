@@ -8,11 +8,11 @@ export const ChartGrid = /*#__PURE__*/ memo(() => {
   const yDomain = yScale.domain();
   const xTicks =
     xDomain[0] !== undefined && xDomain[1] !== undefined
-      ? computeTicks([xDomain[0], xDomain[1]], 5)
+      ? computeTicks([Number(xDomain[0]), Number(xDomain[1])], 5)
       : [];
   const yTicks =
     yDomain[0] !== undefined && yDomain[1] !== undefined
-      ? computeTicks([yDomain[0], yDomain[1]], 5)
+      ? computeTicks([Number(yDomain[0]), Number(yDomain[1])], 5)
       : [];
   return (
     <g>

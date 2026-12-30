@@ -1,0 +1,22 @@
+---
+title: Gauge chart example
+description: Example usage of Chart.Gauge
+---
+
+<ChartPlayground kind="gauge" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [{ label: "CPU", value: 72 }];
+
+export function Example() {
+  return (
+    <Chart.Root data={data}>
+      <Chart.Gauge valueKey="value" labelKey="label" />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="gauge" />

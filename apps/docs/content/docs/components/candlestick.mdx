@@ -1,0 +1,42 @@
+---
+title: Chart.Candlestick
+description: Renders OHLC candlesticks for financial data
+---
+
+Draws one candle per data point using open, high, low, and close values. Green when close > open, red when close < open.
+
+<ChartPlayground kind="candlestick" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { x: 1, open: 45, high: 55, low: 40, close: 52 },
+  { x: 2, open: 52, high: 58, low: 47, close: 48 },
+];
+
+export function MyCandlestick() {
+  return (
+    <Chart.Root data={data} xKey="x" yKey="high">
+      <Chart.Grid />
+      <Chart.Candlestick />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `openKey` | `string` | `"open"` | Key for open values |
+| `highKey` | `string` | `"high"` | Key for high values |
+| `lowKey` | `string` | `"low"` | Key for low values |
+| `closeKey` | `string` | `"close"` | Key for close values |
+| `bullishColor` | `string` | `#22c55e` | Color when close > open |
+| `bearishColor` | `string` | `#ef4444` | Color when close < open |
+| `color` | `string` (optional) | inherited from Root | Fallback color |

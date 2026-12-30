@@ -1,0 +1,27 @@
+---
+title: Box plot example
+description: Example usage of Chart.BoxPlot
+---
+
+<ChartPlayground kind="box-plot" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { cat: "A", val: 12 }, { cat: "A", val: 15 }, { cat: "A", val: 18 },
+  { cat: "B", val: 22 }, { cat: "B", val: 27 }, { cat: "B", val: 31 },
+];
+
+export function Example() {
+  return (
+    <Chart.Root data={data} xKey="cat" yKey="val">
+      <Chart.Grid />
+      <Chart.BoxPlot />
+      <Chart.Axis />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="box-plot" />

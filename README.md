@@ -22,4 +22,4 @@ A production-grade charting ecosystem built with React, TypeScript, modular D3 p
 - `pnpm dev`
 - `pnpm build`
 - `pnpm test`
-- `pnpm docs`
+- `pnpm dev:docs`

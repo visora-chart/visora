@@ -13,16 +13,16 @@ Candlestick charts visualize open, high, low, and close (OHLC) values for financ
 import { Chart } from "@visora/react";
 
 const data = [
-  { date: "Mon", open: 45, high: 55, low: 40, close: 52 },
-  { date: "Tue", open: 52, high: 58, low: 47, close: 48 },
-  { date: "Wed", open: 48, high: 56, low: 44, close: 55 },
-  { date: "Thu", open: 55, high: 60, low: 50, close: 53 },
-  { date: "Fri", open: 53, high: 59, low: 49, close: 57 },
+  { x: 1, open: 45, high: 55, low: 40, close: 52 },
+  { x: 2, open: 52, high: 58, low: 47, close: 48 },
+  { x: 3, open: 48, high: 56, low: 44, close: 55 },
+  { x: 4, open: 55, high: 60, low: 50, close: 53 },
+  { x: 5, open: 53, high: 59, low: 49, close: 57 },
 ];
 
 export function CandlestickChart() {
   return (
-    <Chart.Root data={data} xKey="date" yKey="high">
+    <Chart.Root data={data} xKey="x" yKey="high">
       <Chart.Grid />
       <Chart.Candlestick />
       <Chart.Axis />

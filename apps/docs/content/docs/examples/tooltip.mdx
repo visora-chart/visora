@@ -1,0 +1,29 @@
+---
+title: Tooltip example
+description: Example usage of Chart.Tooltip
+---
+
+<ChartPlayground kind="tooltip" />
+
+```tsx
+import { Chart } from "@visora/react";
+
+const data = [
+  { x: 1, y: 10 },
+  { x: 2, y: 25 },
+  { x: 3, y: 18 },
+  { x: 4, y: 31 },
+];
+
+export function Example() {
+  return (
+    <Chart.Root data={data} xKey="x" yKey="y">
+      <Chart.Line />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+<ChartPropsTable kind="tooltip" />

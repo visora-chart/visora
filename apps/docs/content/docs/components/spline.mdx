@@ -1,0 +1,31 @@
+---
+title: Chart.Spline
+description: Renders a smooth spline line connecting data points
+---
+
+Plots data points connected by a smooth curve. Reads x/y scales from Chart.Root.
+
+<ChartPlayground kind="spline" />
+
+## Example
+
+```tsx
+import { Chart } from "@visora/react";
+
+export function MySpline() {
+  return (
+    <Chart.Root data={[{ x: 1, y: 10 }, { x: 2, y: 25 }, { x: 3, y: 18 }]} xKey="x" yKey="y">
+      <Chart.Grid />
+      <Chart.Spline />
+      <Chart.Axis />
+      <Chart.Tooltip />
+    </Chart.Root>
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string` (optional) | inherited from Root | Line stroke color |

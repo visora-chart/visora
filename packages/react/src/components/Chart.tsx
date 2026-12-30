@@ -23,6 +23,10 @@ import {
   ChartHeatmap,
   ChartTreemap,
   ChartSunburst,
+  ChartStepLine,
+  ChartSpline,
+  ChartHorizontalBar,
+  ChartStackedArea,
 } from "./primitives";
 
 export interface ChartComponents {
@@ -48,6 +52,10 @@ export interface ChartComponents {
   Heatmap: typeof ChartHeatmap;
   Treemap: typeof ChartTreemap;
   Sunburst: typeof ChartSunburst;
+  StepLine: typeof ChartStepLine;
+  Spline: typeof ChartSpline;
+  HorizontalBar: typeof ChartHorizontalBar;
+  StackedArea: typeof ChartStackedArea;
   Tooltip: typeof ChartTooltip;
   Legend: typeof ChartLegend;
 }
@@ -75,6 +83,10 @@ export const Chart: ChartComponents = {
   Heatmap: ChartHeatmap,
   Treemap: ChartTreemap,
   Sunburst: ChartSunburst,
+  StepLine: ChartStepLine,
+  Spline: ChartSpline,
+  HorizontalBar: ChartHorizontalBar,
+  StackedArea: ChartStackedArea,
   Tooltip: ChartTooltip,
   Legend: ChartLegend,
 };

@@ -4,11 +4,11 @@ import type { SeriesPrimitiveProps, GenericDatum } from "./types";
 export const ChartTreemap = <T extends GenericDatum>({
   color,
 }: SeriesPrimitiveProps<T>) => {
-  const { data, layout, yKey, color: defaultColor } = useChartContext<T>();
+  const { data, layout, xKey, yKey, color: defaultColor } = useChartContext<T>();
   const fill = color ?? defaultColor;
 
   const items = data
-    .map((d) => ({ label: String(d[yKey] ?? ""), value: Math.max(0, Number(d[yKey]) || 1) }))
+    .map((d) => ({ label: String(d[xKey] ?? d[yKey] ?? ""), value: Math.max(0, Number(d[yKey]) || 1) }))
     .sort((a, b) => b.value - a.value);
   if (items.length === 0) return null;
   const total = items.reduce((s, i) => s + i.value, 0);
@@ -23,9 +23,9 @@ export const ChartTreemap = <T extends GenericDatum>({
       tiles.push(...layoutRow(row, w > 0 ? w : W));
       return;
     }
-    const child = children[0];
+    const child = children[0]!;
     if (row.length === 0) {
-      squarify(children.slice(1), [child], w);
+      squarify(children.slice(1), [child!], w);
       return;
     }
     const rowArea = row.reduce((s, r) => s + r.value, 0);
